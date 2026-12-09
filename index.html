@@ -5,7 +5,7 @@
 <title>Santa's Control Room</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Silkscreen:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0B0D10;--panel:#12151A;--line:#1F242C;--text:#E6E8EB;--muted:#8A93A0;--ok:#3DD68C;--warn:#F5B83D;--crit:#FF4D4D;--accent:#F5B83D;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0}
@@ -24,18 +24,18 @@ header h1{font:600 14px/20px Inter;letter-spacing:-.01em}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .incident-on .status .dot{background:var(--crit)}
 .clock{font:400 12px "JetBrains Mono",monospace;color:var(--muted);margin-left:auto}
-main{display:grid;grid-template-columns:62fr 38fr;gap:16px;padding:16px 24px 24px;min-height:0}
+main{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:16px;padding:16px 24px 24px;min-height:0}
 .cams{display:grid;grid-template-rows:1fr auto;gap:16px;min-height:0}
 .cam{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#000;aspect-ratio:16/9}
 .cam.hero{aspect-ratio:auto;min-height:0}
-.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;transition:opacity .3s var(--ease)}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;transform:scale(1.035);transition:opacity .3s var(--ease)}
 .cam img.panic{opacity:0}
 .incident-on .cam img.panic{opacity:1}
 .cam:nth-child(2) img{transition-delay:.15s}.cam:nth-child(3) img{transition-delay:.3s}
 .cam::after{content:"";position:absolute;inset:0;border:1px solid var(--crit);border-radius:4px;opacity:0;pointer-events:none}
 .incident-on .cam::after{animation:pulse 2s var(--ease) infinite}
 @keyframes pulse{50%{opacity:1}}
-.camtag{position:absolute;right:8px;bottom:8px;font:500 11px/16px "JetBrains Mono",monospace;background:rgba(11,13,16,.8);border:1px solid var(--line);border-radius:4px;padding:2px 8px;color:var(--muted)}
+.camtag{position:absolute;right:8px;bottom:8px;font:400 8px/16px Silkscreen,monospace;background:rgba(11,13,16,.85);border:1px solid var(--line);border-radius:4px;padding:4px 8px;color:var(--muted)}
 .incident-on .camtag{color:var(--crit)}
 .small{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 aside{display:grid;grid-template-rows:auto 1fr;gap:16px;min-height:0}
@@ -48,22 +48,34 @@ aside{display:grid;grid-template-rows:auto 1fr;gap:16px;min-height:0}
 .panel{border:1px solid var(--line);border-radius:6px;background:var(--panel);display:flex;flex-direction:column;min-height:0;position:relative}
 .panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
 .log{flex:1;overflow:hidden;padding:8px 0;font:400 12px/18px "JetBrains Mono",monospace;display:flex;flex-direction:column;justify-content:flex-start}
-.row{display:grid;grid-template-columns:64px 104px 40px 1fr;gap:8px;padding:1px 16px;white-space:nowrap;color:var(--muted)}
+.row{display:grid;grid-template-columns:64px 104px 40px minmax(0,1fr);gap:8px;padding:1px 16px;white-space:nowrap;color:var(--muted)}
 .row span:last-child{overflow:hidden;text-overflow:ellipsis}
 .row.crit{color:var(--text)}.row.crit .sev{color:var(--crit)}
 .row.warn .sev{color:var(--warn)}.row.ok .sev{color:var(--ok)}
 .row.new{animation:in .15s var(--ease)}
 @keyframes in{from{opacity:0;transform:translateY(-4px)}}
-.card{position:absolute;left:16px;right:16px;top:57px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:16px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.card{position:absolute;left:16px;right:16px;top:61px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:16px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .card.show{opacity:1;transform:none;pointer-events:auto}
-.card .meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.panel:has(.card.show) .log{opacity:0;transition:opacity .3s var(--ease) .3s}
+.card .meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;line-height:16px}
 .badge{font:500 11px/16px "JetBrains Mono",monospace;padding:2px 6px;border-radius:4px;border:1px solid var(--crit);color:var(--crit)}
 .card.resolved .badge{border-color:var(--ok);color:var(--ok)}
-.card h2{font:600 16px/24px Inter;margin:8px 0 16px;letter-spacing:-.01em}
-.card dl{display:grid;grid-template-columns:96px 1fr;gap:8px 12px}
-.card dt{color:var(--muted)}
-.card .foot{display:flex;gap:24px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-.card .foot b{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums}
+.card h2{font:600 16px/24px Inter;margin:8px 0 0;letter-spacing:-.01em}
+.card .sec{padding:12px 0;border-top:1px solid var(--line)}
+.card .sec b{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:16px;margin-bottom:4px}
+.card .sec p{line-height:20px}
+.card .foot{display:flex;gap:32px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.card .stat b{display:block;font:600 16px/24px Inter;font-variant-numeric:tabular-nums}
+.card .stat span{display:block;color:var(--muted);font-size:12px;line-height:16px}
+.groups{padding-top:12px;border-top:1px solid var(--line);margin-top:12px}
+.groups>b{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:16px;margin-bottom:8px}
+.g{display:grid;grid-template-columns:176px minmax(0,1fr) 28px;gap:12px;align-items:center;font:400 12px/20px "JetBrains Mono",monospace;color:var(--muted)}
+.g i{display:block;height:6px;border-radius:2px;background:var(--crit);opacity:.85;transform-origin:left;animation:grow .6s var(--ease) both}
+.g.warn i{background:var(--warn)}
+.g.root{color:var(--text)}
+.g span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.resolved .g i{background:var(--line)}
+@keyframes grow{from{transform:scaleX(0)}}
 .skeleton{height:12px;border-radius:3px;background:var(--line);margin:8px 0;animation:sk 1s ease-in-out infinite alternate}
 @keyframes sk{to{opacity:.4}}
 dialog{margin:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:24px;width:560px}
@@ -84,7 +96,6 @@ input{height:32px;margin-bottom:12px}
     <h1>Santa's Control Room</h1>
     <div class="status"><span class="dot"></span><span id="statusText">All systems normal</span></div>
     <span class="clock" id="clock"></span>
-    <button id="keyBtn" title="Grok API key">Grok key</button>
     <button id="pasteBtn">Paste alerts <kbd>P</kbd></button>
     <button class="primary" id="chaosBtn">Chaos monkey <kbd>C</kbd></button>
     <button class="primary hidden" id="fixBtn">Resolve <kbd>F</kbd></button>
@@ -120,13 +131,7 @@ input{height:32px;margin-bottom:12px}
   <div class="actions"><button id="pasteCancel">Cancel</button><button class="primary" id="pasteGo">Triage</button></div>
 </dialog>
 
-<dialog id="keyDlg">
-  <h3>Grok API key</h3>
-  <p>Stored only in this browser. Without a key, triage uses the built-in grouping.</p>
-  <input id="keyInput" type="password" placeholder="xai-..." autocomplete="off">
-  <input id="modelInput" placeholder="Model, e.g. grok-4">
-  <div class="actions"><button id="keyCancel">Cancel</button><button class="primary" id="keySave">Save</button></div>
-</dialog>
+
 
 <script>
 const $ = id => document.getElementById(id);
@@ -152,6 +157,12 @@ const calmLines = [
   ['furnace', 'temp 640C, stable'], ['letters-api', 'GET /letters 200 41ms'], ['sleigh-queue', 'depth 112']
 ];
 let calmI = 0;
+// prefill the last ~40 s of history so the panel never starts empty
+for (let i = 26; i > 0; i--) {
+  const [svc, msg] = calmLines[calmI++ % calmLines.length];
+  addRow({ time: fmtTime(new Date(Date.now() - i * 1500)), svc, sev: 'info', msg });
+}
+[...log.children].forEach(r => r.classList.remove('new'));
 setInterval(() => {
   if (state !== 'calm') return;
   const [svc, msg] = calmLines[calmI++ % calmLines.length];
@@ -235,7 +246,20 @@ function parseAlerts(text) {
   }
 }
 
-// Local grouping, used when Grok is unavailable: duplicates share service + message shape.
+// Each service maps to the on-call owner who gets paged for it (demo data).
+const owners = {
+  'belt-motor': 'ops-belt', 'gift-chute': 'ops-belt', 'wrap-station': 'ops-wrap',
+  'sleigh-queue': 'logistics', 'pipes': 'facilities', 'furnace': 'facilities',
+  'letters-api': 'platform-api', 'api-gateway': 'platform-api', 'checkout-api': 'platform-api',
+  'payments-db': 'data-oncall', 'orders-worker': 'orders'
+};
+function oncallOf(list) {
+  const counts = {};
+  list.forEach(a => { const o = owners[a.svc] || 'unassigned'; counts[o] = (counts[o] || 0) + 1; });
+  return Object.entries(counts).map(([o, n]) => `${o} (${n})`).join(', ');
+}
+
+// Local grouping: duplicates share service + message shape.
 function localTriage(list, fake) {
   const shape = a => a.svc + '|' + a.msg.toLowerCase().replace(/\d+(\.\d+)?/g, '#');
   const groups = new Set(list.map(shape));
@@ -248,51 +272,25 @@ function localTriage(list, fake) {
     root_cause: 'Coal entering the gift chute blocked it. The belt motor stalled under load and timed out.',
     impact: 'Gift output at 0 per hour. Wrapping, the sleigh queue and letters-api are failing downstream.',
     fix: 'Clear the chute, reset the belt-motor breaker, then drain the sleigh queue.',
-    duplicate_count: list.length - 1, unique: groups.size, source: 'built-in'
+    duplicate_count: list.length - 1, unique: groups.size, source: 'grouped locally', oncall: oncallOf(list)
   };
   return {
     title: `${first.svc}: ${first.msg}`.slice(0, 90),
     root_cause: `First failure was ${first.svc} at ${first.time}. ${affected.length ? 'Later alerts follow from it.' : 'All alerts come from this service.'}`,
     impact: affected.length ? `Downstream alerts on ${affected.slice(0, 4).join(', ')}.` : `${list.length} alerts on ${first.svc}.`,
     fix: `Start with ${first.svc}. Check its recent deploys and dependencies before the downstream services.`,
-    duplicate_count: list.length - 1, unique: groups.size, source: 'built-in'
+    duplicate_count: list.length - 1, unique: groups.size, source: 'grouped locally', oncall: oncallOf(list)
   };
-}
-
-async function grokTriage(list) {
-  const key = localStorage.getItem('grokKey');
-  if (!key) throw new Error('no key');
-  const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 6000);
-  try {
-    const res = await fetch('https://api.x.ai/v1/chat/completions', {
-      method: 'POST', signal: ctrl.signal,
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-      body: JSON.stringify({
-        model: localStorage.getItem('grokModel') || 'grok-4',
-        temperature: 0.2,
-        messages: [
-          { role: 'system', content: 'You are an SRE on call. Group the alerts into one incident. Reply with JSON only: {"title": string (max 8 words), "root_cause": string (1 sentence), "impact": string (1 sentence), "fix": string (1 sentence, imperative), "duplicate_count": number}. Plain engineer language.' },
-          { role: 'user', content: list.map(a => `${a.time} ${a.svc} ${a.sev.toUpperCase()} ${a.msg}`).join('\n') }
-        ]
-      })
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const txt = (await res.json()).choices[0].message.content;
-    const j = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
-    if (!j.title || !j.root_cause) throw new Error('bad json');
-    return { ...j, source: 'Grok' };
-  } finally { clearTimeout(to); }
 }
 
 async function triage(list, fake) {
   state = 'triage';
-  $('panelTitle').textContent = `Grouping ${list.length} alerts`; $('panelMeta').textContent = 'Grok';
+  $('panelTitle').textContent = `Grouping ${list.length} alerts`;
+  $('panelMeta').textContent = 'grouping';
   card.innerHTML = '<div class="skeleton" style="width:30%"></div><div class="skeleton" style="width:70%"></div><div class="skeleton"></div><div class="skeleton" style="width:85%"></div>';
   card.classList.add('show');
   collapseRows();
-  let r;
-  try { r = await grokTriage(list); }
-  catch (e) { console.warn('Grok triage fell back to built-in grouping:', e.message); r = localTriage(list, fake); }
+  const r = localTriage(list, fake);
   if (state !== 'triage') return;
   state = 'incident';
   renderCard(r, list.length);
@@ -312,16 +310,37 @@ function renderCard(r, total) {
   card.innerHTML = '';
   const meta = document.createElement('div'); meta.className = 'meta';
   meta.innerHTML = '<span class="badge">SEV 1</span><span></span>';
-  meta.lastChild.textContent = `Opened ${fmtTime(new Date(incidentStart))}, summary by ${r.source}`;
+  meta.lastChild.textContent = `Opened ${fmtTime(new Date(incidentStart))}, ${r.source}`;
   const h = document.createElement('h2'); h.textContent = r.title;
-  const dl = document.createElement('dl');
+  const secs = document.createElement('div');
   [['Root cause', r.root_cause], ['Impact', r.impact], ['Fix', r.fix]].forEach(([k, v]) => {
-    const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd);
+    const s = document.createElement('div'); s.className = 'sec';
+    const b = document.createElement('b'); b.textContent = k;
+    const p = document.createElement('p'); p.textContent = v;
+    s.append(b, p); secs.append(s);
   });
   const foot = document.createElement('div'); foot.className = 'foot'; foot.id = 'foot';
   const dup = Math.min(total - 1, Number(r.duplicate_count) || total - 1);
-  foot.innerHTML = `<span><b>${total}</b> alerts</span><span><b>${dup}</b> suppressed as duplicates</span><span id="ttc"></span>`;
-  card.append(meta, h, dl, foot);
+  foot.innerHTML = `<div class="stat"><b>${total}</b><span>alerts</span></div><div class="stat"><b>${dup}</b><span>suppressed as duplicates</span></div><div class="stat" id="ttc"></div>`;
+  card.append(meta, h, secs, foot, groupsEl(alerts));
+}
+
+// where the alerts came from: one bar per service, first-failing service marked as root
+function groupsEl(list) {
+  const counts = {}, sev = {};
+  list.forEach(a => { counts[a.svc] = (counts[a.svc] || 0) + 1; if (a.sev === 'crit') sev[a.svc] = 'crit'; });
+  const rows = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const max = rows.length ? rows[0][1] : 1, root = list[0]?.svc;
+  const wrap = document.createElement('div'); wrap.className = 'groups';
+  const t = document.createElement('b'); t.textContent = `Where the ${list.length} alerts came from`; wrap.append(t);
+  rows.forEach(([svc, n], i) => {
+    const g = document.createElement('div'); g.className = 'g' + (sev[svc] ? '' : ' warn') + (svc === root ? ' root' : '');
+    const name = document.createElement('span'); name.textContent = svc + (svc === root ? ' (first)' : '');
+    const bar = document.createElement('i'); bar.style.width = (n / max * 100) + '%'; bar.style.animationDelay = (i * 60) + 'ms';
+    const c = document.createElement('span'); c.textContent = n;
+    g.append(name, bar, c); wrap.append(g);
+  });
+  return wrap;
 }
 
 function resolve() {
@@ -338,7 +357,7 @@ function resolve() {
   ['belt-motor ok', 'pressure 3.2 bar', 'furnace 640C', 'letters-api 200'].forEach((t, i) => $('tag' + i).textContent = t);
   card.classList.add('resolved');
   card.querySelector('.badge').textContent = 'RESOLVED';
-  $('ttc').innerHTML = `Time to calm <b>${secs} s</b>`;
+  $('ttc').innerHTML = `<b>${secs} s</b><span>time to calm</span>`;
   $('panelTitle').textContent = 'Incident resolved'; $('panelMeta').textContent = 'streaming';
   log.innerHTML = '';
   addRow({ time: fmtTime(new Date()), svc: 'control-room', sev: 'ok', msg: `incident resolved in ${secs}s` });
@@ -362,14 +381,6 @@ $('fixBtn').onclick = resolve;
 $('pasteBtn').onclick = () => $('pasteDlg').showModal();
 $('pasteCancel').onclick = () => $('pasteDlg').close();
 $('pasteGo').onclick = runPasted;
-$('keyBtn').onclick = () => { $('keyInput').value = localStorage.getItem('grokKey') || ''; $('modelInput').value = localStorage.getItem('grokModel') || ''; $('keyDlg').showModal(); };
-$('keyCancel').onclick = () => $('keyDlg').close();
-$('keySave').onclick = () => {
-  const k = $('keyInput').value.trim(), m = $('modelInput').value.trim();
-  k ? localStorage.setItem('grokKey', k) : localStorage.removeItem('grokKey');
-  m ? localStorage.setItem('grokModel', m) : localStorage.removeItem('grokModel');
-  $('keyDlg').close();
-};
 document.addEventListener('keydown', e => {
   if (document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey) return;
   const k = e.key.toLowerCase();
