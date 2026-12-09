@@ -4,6 +4,10 @@
 
 Live: https://console.bassam.cz
 
+Built at the Grok Build hackathon in Prague, December 2026.
+
+> **This is a working demo, not a mockup.** Santa's workshop is only the demo theme. The alert grouping and the incident card work on any alerts: connect your own data, and swap the cam videos and the visuals for your own systems.
+
 ![Santa's Control Room running: calm workshop, alert storm, one incident card, resolved](docs/demo.gif)
 
 ## The problem
