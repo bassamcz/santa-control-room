@@ -44,7 +44,10 @@ There are no buttons on screen, so the presenter drives it from the keyboard.
 ## Use it with real alerts
 Press `P` and paste Prometheus Alertmanager JSON, a PagerDuty export, or plain log lines, one alert per line. They are grouped the same way. Everything runs in the browser and the alerts never leave the page.
 
-Next step for production: a small worker that pulls incidents from Better Stack or Jira, and an LLM that writes the incident card from the grouped alerts.
+## Next steps
+- **AI summary.** Send the grouped alerts to an LLM (DeepSeek, Grok, Claude or OpenAI) that reads the storm and writes the incident card: what broke, the root cause, the impact and the fix. The card shows which model wrote it, and the local grouping stays as the fallback if the AI call fails.
+- **Live data.** A small Cloudflare Worker pulls incidents from Better Stack or Jira and keeps the API keys out of the browser.
+- **Your own visuals.** Swap the Santa cams and labels for your own services.
 
 ## Run locally
 ```bash
