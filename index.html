@@ -31,10 +31,10 @@ main{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:24px;p
 .cams{display:grid;grid-template-rows:1fr auto;gap:24px;min-height:0}
 .cam{position:relative;border:1px solid rgb(255 255 255/.09);border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}
 .cam.hero{aspect-ratio:auto;min-height:0}
-.cam.hero img{object-position:center 20%}
-.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.035);transition:opacity .3s var(--ease)}
-.cam img.panic{opacity:0}
-.incident-on .cam img.panic{opacity:1}
+.cam.hero video{object-position:center 20%}
+.cam img,.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.035);transition:opacity .3s var(--ease)}
+.cam img.panic,.cam video.panic{opacity:0}
+.incident-on .cam img.panic,.incident-on .cam video.panic{opacity:1}
 .cam:nth-child(2) img{transition-delay:.15s}.cam:nth-child(3) img{transition-delay:.3s}
 .cam::after{content:"";position:absolute;inset:0;border:1px solid var(--crit);border-radius:16px;opacity:0;pointer-events:none}
 .incident-on .cam::after{animation:pulse 2s var(--ease) infinite}
@@ -106,7 +106,7 @@ input{height:32px;margin-bottom:12px}
   </header>
   <main>
     <section class="cams">
-      <div class="cam hero"><img class="calm" src="assets/belt-calm.png" alt="Belt cam, calm"><img class="panic" src="assets/belt-panic.png" alt="Belt cam, incident"><span class="camtag" id="tag0">belt-motor ok</span></div>
+      <div class="cam hero"><video class="calm" id="vCalm" src="assets/belt-calm.mp4" poster="assets/belt-calm.png" autoplay loop muted playsinline></video><video class="panic" id="vPanic" src="assets/belt-panic.mp4" poster="assets/belt-calm.png" muted playsinline preload="auto"></video><span class="camtag" id="tag0">belt-motor ok</span></div>
       <div class="small">
         <div class="cam"><img class="calm" src="assets/pipes-calm.png" alt="Pipes cam, calm"><img class="panic" src="assets/pipes-panic.png" alt="Pipes cam, incident"><span class="camtag" id="tag1">pressure 3.2 bar</span></div>
         <div class="cam"><img class="calm" src="assets/furnace-calm.png" alt="Furnace cam, calm"><img class="panic" src="assets/furnace-panic.png" alt="Furnace cam, incident"><span class="camtag" id="tag2">furnace 640C</span></div>
@@ -215,6 +215,7 @@ function chaos() {
 function startIncident() {
   state = 'storm'; incidentStart = Date.now(); alertCount = 0;
   app.classList.add('incident-on');
+  const vp = $('vPanic'); vp.currentTime = 0; vp.play().catch(() => {});
   $('statusText').textContent = 'Incident in progress';
   $('chaosBtn').classList.add('hidden'); $('fixBtn').classList.remove('hidden');
   $('kGifts').classList.add('bad'); countTo($('kGifts'), 0, 1200);
@@ -354,6 +355,7 @@ function resolve() {
   state = 'calm';
   const secs = Math.round((Date.now() - incidentStart) / 1000);
   app.classList.remove('incident-on');
+  $('vCalm').play().catch(() => {});
   $('statusText').textContent = 'All systems normal';
   $('fixBtn').classList.add('hidden'); $('chaosBtn').classList.remove('hidden');
   $('kGifts').classList.remove('bad'); countTo($('kGifts'), 1240, 1200);
