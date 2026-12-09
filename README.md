@@ -2,7 +2,7 @@
 
 **Your pager fires 50 times for one broken thing. This turns 50 alerts into 1 incident.**
 
-Live demo: https://santa-control-room.bassam-mohamed-v1.workers.dev
+Live demo: https://console.bassam.cz
 
 ![The incident card: 50 alerts grouped into one, with root cause, impact, fix and where the alerts came from](docs/3-incident.jpg)
 
@@ -17,6 +17,19 @@ When something breaks at 3 a.m., the on-call engineer doesn't get one alert. The
 | The log streams normal events. The cams show Santa's workshop at work. | Chaos monkey breaks the gift chute. 50 alerts arrive in 3 seconds and every cam goes red. | Duplicates are grouped by service and message shape. One card shows root cause, impact, fix, and which service failed first. |
 
 Resolve brings the workshop back and shows the time to calm.
+
+## How a real team would use it
+Your monitoring already produces the alerts. This sits between the alert source and the on-call person.
+
+| What you plug in | How |
+|---|---|
+| Prometheus Alertmanager | Paste the JSON from `amtool alert query -o json` or the `/api/v2/alerts` endpoint |
+| PagerDuty | Paste the incident or alert export (JSON) |
+| Datadog, Grafana, any log | Paste the alert lines as plain text, one per line |
+
+Nothing to install and no account: it runs in the browser and the alerts never leave the page.
+
+Today it works on pasted alerts. The next step for production is a webhook URL that Alertmanager, PagerDuty or Datadog posts to, so the grouping happens the moment the storm starts.
 
 ## Try it with your own alerts
 Press `P` and paste any alert log: Prometheus Alertmanager or PagerDuty JSON, a Datadog export, or plain log lines. They get grouped the same way.
