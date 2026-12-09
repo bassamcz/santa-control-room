@@ -289,7 +289,7 @@ body{background:transparent}
 /* wide rack (16:9): fills the viewport, overrides the portrait rack slots above */
 body::before{display:none}
 body{background:#0b0d0c}
-.app{height:100vh;width:100vw;max-width:none;aspect-ratio:auto;background:url(assets/rack-wide.jpg?v=1) center/100% 100% no-repeat}
+.app{height:100vh;width:100vw;max-width:none;aspect-ratio:auto;background:url(assets/rack-wide.jpg?v=2) center/100% 100% no-repeat}
 header{position:absolute;left:1.6%;right:1.6%;top:.8%;width:auto;min-width:0;height:6.6%;flex-direction:row;align-items:center;gap:1.2vw;padding:0 1vw;border:0;border-radius:0;background:transparent}
 .steps{flex-direction:row;align-items:center;gap:.8vw}
 .steps li+li::before{display:block;width:1vw}
@@ -328,10 +328,13 @@ header button{height:3.6vh;font-size:1.5vh;padding:0 1vw}
 .card{width:min(80vh,60vw)}
 header{backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0}
 /* christmas lights strung across the rack */
-.lights{position:absolute;left:1.5%;width:97%;height:4vh;pointer-events:none;z-index:5;overflow:visible}
-.lights .wire{fill:none;stroke:#1d2a1d;stroke-width:2}
+.lights{position:absolute;left:1.5%;width:97%;height:6.5vh;pointer-events:none;z-index:5;overflow:visible}
+.lights .wire{fill:none;stroke:#1d2a1d;stroke-width:3}
 .lights .b{animation:twinkle 1.6s ease-in-out infinite alternate}
-@keyframes twinkle{from{opacity:1}to{opacity:.35}}
+@keyframes twinkle{from{opacity:1;filter:brightness(1.35)}to{opacity:.55;filter:brightness(.8)}}
+.vu{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.vu line{stroke:#141414;stroke-width:5;stroke-linecap:round}
+.vu circle{fill:#141414}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -812,21 +815,49 @@ document.addEventListener('keydown', e => {
 });
 
 // christmas lights: a sagging wire with coloured bulbs, two strands over the rack
-[[9.2, 26], [39.6, 26]].forEach(([top, n]) => {
-  const W = 1000, H = 40, cols = ['#ff3b3b', '#ffd23b', '#3bff6e', '#3bb4ff', '#ff8a3b'];
+[[8.6, 22], [38.8, 22]].forEach(([top, n]) => {
+  const W = 1000, H = 60, cols = ['#ff3b3b', '#ffd23b', '#3bff6e', '#3bb4ff', '#ff8a3b'];
   let wire = 'M0 4', bulbs = '';
   for (let i = 0; i < n; i++) {
     const x0 = i * W / n, x1 = (i + 1) * W / n, mx = (x0 + x1) / 2;
-    wire += ` Q${mx.toFixed(1)} 22 ${x1.toFixed(1)} 4`;
-    const c = cols[i % cols.length], y = 13;
-    bulbs += `<g class="b" style="animation-delay:${(i * 0.37 % 1.6).toFixed(2)}s"><circle cx="${mx}" cy="${y + 8}" r="9" fill="${c}" opacity=".35" filter="url(#glow)"/><rect x="${mx - 3}" y="${y}" width="6" height="4" fill="#2a2a2a"/><ellipse cx="${mx}" cy="${y + 9}" rx="4" ry="6" fill="${c}"/></g>`;
+    wire += ` Q${mx.toFixed(1)} 30 ${x1.toFixed(1)} 4`;
+    const c = cols[i % cols.length], y = 16;
+    bulbs += `<g class="b" style="animation-delay:${(i * 0.37 % 1.6).toFixed(2)}s"><circle cx="${mx}" cy="${y + 14}" r="22" fill="${c}" opacity=".55" filter="url(#glow)"/><rect x="${mx - 5}" y="${y}" width="10" height="6" rx="1" fill="#2a2a2a"/><ellipse cx="${mx}" cy="${y + 15}" rx="7" ry="11" fill="${c}"/><ellipse cx="${mx - 2}" cy="${y + 11}" rx="2" ry="3.5" fill="#fff" opacity=".7"/></g>`;
   }
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('class', 'lights'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
   svg.style.top = top + '%';
-  svg.innerHTML = `<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter></defs><path class="wire" d="${wire}"/>` + bulbs;
+  svg.innerHTML = `<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="7"/></filter></defs><path class="wire" d="${wire}"/>` + bulbs;
   app.append(svg);
 });
+
+// live VU needles drawn over the blank meter faces of the rack photo (coords in the 2720x1530 photo)
+(() => {
+  const meters = [[216, 790, 88], [495, 790, 88], [774, 790, 88], [1593, 1170, 80], [1830, 1170, 80], [1782, 1358, 42]];
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'vu'); svg.setAttribute('viewBox', '0 0 2720 1530'); svg.setAttribute('preserveAspectRatio', 'none');
+  svg.innerHTML = meters.map(([x, y, l]) => `<g><line x1="${x}" y1="${y}" x2="${x}" y2="${y - l}"/><circle cx="${x}" cy="${y}" r="6"/></g>`).join('');
+  app.append(svg);
+  const gs = [...svg.querySelectorAll('g')], cur = meters.map(() => 0.3);
+  const num = id => parseFloat($(id).textContent.replace(/,/g, '')) || 0;
+  (function f() {
+    const inc = state !== 'calm', t = performance.now() / 1000;
+    const target = [
+      num('kGifts') / 1300,                                        // gifts per hour
+      num('kAlerts') / 50,                                         // alerts per minute
+      inc ? 0.9 + 0.08 * Math.sin(t * 9) : 0.35 + 0.05 * Math.sin(t * 1.3),  // load
+      (inc ? 0.75 : 0.4) + Math.random() * (inc ? 0.3 : 0.2),      // audio-style bounce
+      (inc ? 0.7 : 0.35) + Math.random() * (inc ? 0.3 : 0.2),
+      (inc ? 0.8 : 0.3) + Math.random() * 0.2
+    ];
+    gs.forEach((g, i) => {
+      cur[i] += (Math.min(1.05, Math.max(0, target[i])) - cur[i]) * (i > 2 ? 0.25 : 0.08);
+      const [x, y] = meters[i];
+      g.setAttribute('transform', `rotate(${(-48 + 96 * cur[i]).toFixed(2)} ${x} ${y})`);
+    });
+    requestAnimationFrame(f);
+  })();
+})();
 
 // light snowfall over the whole dashboard
 (() => {
