@@ -191,6 +191,16 @@ button::before{height:4px;border-radius:8px 8px 0 0}
 .svc-list .svc .owner{display:none}
 .card{grid-template-columns:minmax(0,1fr)}
 .card .side{grid-column:1;grid-row:4;margin-top:12px}
+/* header progress line: Detected, Grouped, Root cause, Fixed */
+.steps{display:flex;align-items:center;gap:6px;margin-left:16px;font:500 12px/16px Inter;color:var(--muted);list-style:none;padding:0;opacity:0;transition:opacity .3s var(--ease)}
+.steps.on{opacity:1}
+.steps li{display:flex;align-items:center;gap:6px}
+.steps li+li::before{content:"";width:18px;height:1px;background:rgb(255 255 255/.18)}
+.steps i{width:8px;height:8px;border-radius:50%;border:1px solid rgb(255 255 255/.3)}
+.steps li.done{color:var(--text)}.steps li.done i{background:var(--ok);border-color:var(--ok)}
+.steps li.now{color:var(--text)}.steps li.now i{background:var(--crit);border-color:var(--crit);box-shadow:0 0 0 0 rgb(239 68 68/.6);animation:here 1.4s var(--ease) infinite}
+@keyframes here{70%{box-shadow:0 0 0 6px rgb(239 68 68/0)}}
+.stuck{font:600 11px/16px Inter;padding:2px 8px;border-radius:999px;background:rgb(239 68 68/.15);color:var(--crit)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -199,6 +209,8 @@ button::before{height:4px;border-radius:8px 8px 0 0}
   <header>
     <h1>Santa's Control Room</h1>
     <div class="status"><span class="dot"></span><span id="statusText">All systems normal</span></div>
+    <ol class="steps" id="steps" aria-label="Incident progress"><li><i></i>Detected</li><li><i></i>Grouped</li><li><i></i>Root cause</li><li><i></i>Fixed</li></ol>
+    <span class="stuck hidden" id="stuck">1 stuck</span>
     <span class="clock" id="clock"></span>
     <button id="pasteBtn">Paste alerts <kbd>P</kbd></button>
     <button class="primary" id="chaosBtn">Chaos monkey <kbd>C</kbd></button>
@@ -268,6 +280,13 @@ const $ = id => document.getElementById(id);
 const app = $('app'), log = $('log'), card = $('card');
 let state = 'calm', incidentStart = 0, alerts = [], timers = [];
 
+// header progress line; the current step pulses, all done on fix
+function setStep(k) {
+  const at = ['detect', 'group', 'root', 'fix'].indexOf(k);
+  $('steps').classList.toggle('on', at >= 0);
+  [...$('steps').children].forEach((li, i) => { li.className = i < at || k === 'fix' ? 'done' : i === at ? 'now' : ''; });
+  $('stuck').classList.toggle('hidden', at < 0 || k === 'fix');
+}
 const fmtTime = d => d.toTimeString().slice(0, 8);
 setInterval(() => $('clock').textContent = fmtTime(new Date()) + ' CET', 1000);
 
@@ -475,6 +494,7 @@ function startIncident() {
   // After the jam plays once, keep looping the panic while the incident is open.
   vp.onended = () => { if (!app.classList.contains('incident-on')) return; vp.src = 'assets/belt-panic-loop.mp4?v=8'; vp.loop = true; vp.play().catch(() => {}); };
   $('statusText').textContent = 'Incident in progress';
+  setStep('detect');
   $('chaosBtn').classList.add('hidden'); $('fixBtn').classList.remove('hidden');
   $('kGifts').classList.add('bad');
   $('kInc').classList.add('bad'); $('kInc').textContent = '1';
@@ -550,6 +570,7 @@ function localTriage(list, fake) {
 async function triage(list, fake) {
   state = 'triage';
   $('panelTitle').textContent = `Grouping ${list.length} alerts`;
+  setStep('group');
   $('panelMeta').textContent = 'grouping';
   card.innerHTML = '<div class="skeleton" style="width:30%"></div><div class="skeleton" style="width:70%"></div><div class="skeleton"></div><div class="skeleton" style="width:85%"></div>';
   card.classList.add('show');
@@ -558,6 +579,7 @@ async function triage(list, fake) {
   if (state !== 'triage') return;
   state = 'incident';
   renderCard(r, list.length);
+  setStep('root');
   $('panelTitle').textContent = '1 incident'; $('panelMeta').textContent = `from ${list.length} alerts`;
 }
 
@@ -620,6 +642,7 @@ function resolve() {
   resetSvc();
   $('vCalm').play().catch(() => {});
   $('statusText').textContent = 'All systems normal';
+  setStep('fix'); setTimeout(() => { if (state === 'calm') setStep(null); }, 6000);
   $('fixBtn').classList.add('hidden'); $('chaosBtn').classList.remove('hidden');
   $('kGifts').classList.remove('bad');
   $('kInc').classList.remove('bad'); $('kInc').textContent = '0';
