@@ -149,7 +149,7 @@ input{height:32px;margin-bottom:12px}
   </header>
   <main>
     <section class="cams">
-      <div class="cam"><video class="calm" id="vCalm" src="assets/belt-calm.mp4" poster="assets/belt-calm.png" autoplay loop muted playsinline></video><video class="panic" id="vPanic" src="assets/belt-panic.mp4" poster="assets/belt-calm.png" muted playsinline preload="auto"></video><span class="camtag" id="tag0">belt-motor ok</span></div>
+      <div class="cam"><video class="calm" id="vCalm" src="assets/belt-calm.mp4" poster="assets/belt-calm.png" autoplay loop muted playsinline></video><video class="panic" id="vPanic" src="assets/belt-panic.mp4" poster="assets/belt-panic.png" muted playsinline preload="auto"></video><span class="camtag" id="tag0">belt-motor ok</span></div>
       <div class="cam"><img class="calm" src="assets/pipes-calm.png" alt="Pipes cam, calm"><img class="panic" src="assets/pipes-panic.png" alt="Pipes cam, incident"><span class="camtag" id="tag1">pressure 3.2 bar</span></div>
       <div class="cam"><img class="calm" src="assets/furnace-calm.png" alt="Furnace cam, calm"><img class="panic" src="assets/furnace-panic.png" alt="Furnace cam, incident"><span class="camtag" id="tag2">furnace 640C</span></div>
       <div class="cam"><img class="calm" src="assets/office-calm.png" alt="Office cam, calm"><img class="panic" src="assets/office-panic.png" alt="Office cam, incident"><span class="camtag" id="tag3">letters-api 200</span></div>
@@ -282,7 +282,9 @@ function startIncident() {
   state = 'storm'; incidentStart = Date.now(); alertCount = 0;
   resetSvc();
   app.classList.add('incident-on');
-  const vp = $('vPanic'); vp.currentTime = 0; vp.play().catch(() => {});
+  const vp = $('vPanic'); vp.loop = false; vp.src = 'assets/belt-panic.mp4'; vp.play().catch(() => {});
+  // After the jam plays once, keep looping the panic while the incident is open.
+  vp.onended = () => { if (!app.classList.contains('incident-on')) return; vp.src = 'assets/belt-panic-loop.mp4'; vp.loop = true; vp.play().catch(() => {}); };
   $('statusText').textContent = 'Incident in progress';
   $('chaosBtn').classList.add('hidden'); $('fixBtn').classList.remove('hidden');
   $('kGifts').classList.add('bad'); countTo($('kGifts'), 0, 1200);
