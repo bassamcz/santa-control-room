@@ -1,20 +1,20 @@
-# Live demo: Santa's Control Room (3 minutes)
+# Pitch: Santa's Control Room (about 3 minutes)
 
-Before you start: open `pitch/slides.html` in one browser tab and https://console.bassam.cz in a second tab, both full screen (Cmd+Ctrl+F). On the console tab, wait until all 4 cams move, then click the page once so the keys reach it. Switch tabs with Cmd+Option+Left/Right.
+Before you start: open https://console.bassam.cz and https://console.bassam.cz/links in two tabs, both full screen (Cmd+Ctrl+F). On the console tab, wait until all 4 cams move, then click the page once so the keys reach it. Switch tabs with Cmd+Option+Left/Right.
 
-| # | Time | Do | Say |
-|---|---|---|---|
-| 1 | 0:00 | Slides, slide 1. | "Ever been on call? Your phone goes off. Then 49 more times. And it's all one broken thing." |
-| 2 | 0:20 | Switch to the console tab. Let it run. | "This is Santa's workshop tonight. Four cams, gifts per hour, throughput, every service, the live log. All calm." |
-| 3 | 0:45 | Press `C`. | "Now an alert fires. The gift chute jams." |
-| 4 | 0:50 | Point at the alert log filling up. | "Fifty alerts in three seconds. Belt timeout, retry failed, queue too deep. Same problem, fifty times." |
-| 5 | 1:05 | Point at the header line (Detected, Grouped, Root cause), then the incident card on the right. | "Detected, grouped, root cause found. The control room reads all of it and hands me one card: root cause, who it hurts, what to do, and which service failed first." |
-| 6 | 1:35 | Point at "Where the 50 alerts came from". | "Forty-nine duplicates gone. belt-motor failed first, so that's where I look." |
-| 7 | 1:55 | Press `F`. | "I fix it and mark it as resolved. Every step goes green, the elves calm down, and there's my time to calm." |
-| 8 | 2:15 | Stay on the calm screen. | "No install, no account. It runs in the browser and the alerts never leave the page. Next step for a real team: Alertmanager or PagerDuty sends its alerts straight here." |
-| 9 | 2:40 | Switch to slides, slide 5. | "I'm Bassam, a data analyst in Prague. I build tools like this, and my app S8VR is coming to Mac and iPhone soon. I'm open to data roles and freelance work. Try it at console.bassam.cz." |
+| # | Do | Say |
+|---|---|---|
+| 1 | Console tab, calm. Don't touch anything. | "Raise your hand if you've ever been on call. You know the deal: you're either glued to your laptop or glued to your phone. Every buzz could be the one. With my very dramatic dashboard, that doesn't happen again." |
+| 2 | Point at each part as you name it. | "This is Santa's workshop tonight. Four live cams: the belt, the pipes, the furnace, Santa's office. Gifts per hour, throughput for the last ten minutes, every service with its own little history strip, and the live log. All calm. Elves happy." |
+| 3 | Press `C`. Step back, let it play for 3 seconds. | "And then... the gift chute jams." (pause) "Elves running. Pipes at nine bar. Furnace on fire. Santa is not having a good night." |
+| 4 | Point at the log filling, then the header line. | "Fifty alerts in three seconds. On a normal night, that's fifty buzzes on your phone. Watch the top: detected, grouped, root cause." |
+| 5 | Point at the incident card. | "Fifty alerts turn into one incident. Root cause, who it hurts, what to do, and belt-motor failed first, so that's where I look. Forty-nine duplicates I never have to read." |
+| 6 | Point at the whole screen. | "Small detail: this is the same theme as my own invoicing app, S8VR. Same glass, same calm." |
+| 7 | Talk, no clicks. | "Why build this? On-call is too much glued and too many alerts. You don't need fifty pings, you need one: the unique thing that's actually broken." |
+| 8 | Press `F`. | "So I fix it." (beat) "Every step goes green, the elves calm down, and there's my time to calm." |
+| 9 | Switch to the links tab. | "I'm Bassam, a data analyst in Prague, open to data roles and freelance work. Left code is me, my work and S8VR. Right code, try the control room on your phone right now. Press C. Make Santa sweat." |
 
-Keys on the console: `C` starts the alert storm, `F` marks it resolved. If a key does nothing, click the page once, or use the buttons top right.
+Keys on the console: `C` starts the alert storm, `F` resolves it. If a key does nothing, click the page once, or use the buttons top right.
 
 ## If wifi fails
-Stay on `pitch/slides.html` (works offline, plainer fonts) and talk through it with the same lines: slide 1 is the problem, slide 2 the calm workshop, slide 3 the alert storm, slide 4 the one incident card, slide 5 the close. Arrow keys or click to move.
+Open `pitch/slides.html` and `pitch/links.html` from the laptop (both work offline) and tell the same story: slide 1 the on-call problem, slide 2 the calm workshop, slide 3 the alert storm, slide 4 the one incident card, then the links page.
