@@ -352,6 +352,9 @@ header #fixBtn:hover{background:linear-gradient(#5fd27a,#2a9644 55%,#1f7633)}
 header button kbd{font-family:VT323,monospace;font-size:1.6vh;color:inherit;border-color:currentColor;opacity:.55}
 header button::before{display:none}
 header .status,header .steps,header .clock{background:rgb(8 10 8/.82);border:1px solid rgb(255 255 255/.1);border-radius:6px;padding:.4vh .8vw;color:#e4e4e0}
+/* demo: keys only (C storm, F resolve, P paste); no clock, no status line */
+header .status,header .clock,#pasteBtn,#chaosBtn{display:none!important}
+#fixBtn{margin-left:auto}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
