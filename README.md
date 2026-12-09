@@ -14,9 +14,9 @@ When something breaks at 3 a.m., the on-call engineer doesn't get one alert. The
 | 1. Calm | 2. Alert storm | 3. One incident |
 |---|---|---|
 | ![Calm workshop](docs/1-calm.jpg) | ![Alert storm](docs/2-storm.jpg) | ![One incident](docs/3-incident.jpg) |
-| The log streams normal events. The cams show Santa's workshop at work. | Chaos monkey breaks the gift chute. 50 alerts arrive in 3 seconds and every cam goes red. | Duplicates are grouped by service and message shape. One card shows root cause, impact, fix, and which service failed first. |
+| A 1980s control room: workshop cams, live gauges and VU meters, the event log on the big CRT. | Press `C`: chaos monkey breaks the gift chute. 50 alerts arrive in 3 seconds and every cam goes red. | Duplicates are grouped by service and message shape. One card shows root cause, impact, fix, and which service failed first. |
 
-Resolve brings the workshop back and shows the time to calm.
+Press `F` to resolve: the workshop comes back and the card shows the time to calm. `Esc` or the X closes the card.
 
 ## How a real team would use it
 Your monitoring already produces the alerts. This sits between the alert source and the on-call person.
@@ -47,4 +47,4 @@ python3 -m http.server 8000
 Then open http://localhost:8000. One HTML file, no build step, no backend.
 
 ## Built with
-Grok Build, vanilla HTML, CSS and JS, Google Flow (Nano Banana 3) for the pixel-art cams, Cloudflare for hosting.
+Grok Build, vanilla HTML, CSS and JS, Google Flow (Nano Banana) for the pixel-art cams and the control-room rack, Cloudflare for hosting.
