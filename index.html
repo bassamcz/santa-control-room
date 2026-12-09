@@ -335,6 +335,8 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0}
 .vu{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .vu line{stroke:#141414;stroke-width:5;stroke-linecap:round}
 .vu circle{fill:#141414}
+.card .close{margin-left:auto;height:3.4vh;width:3.4vh;padding:0;justify-content:center;font-size:2.6vh;line-height:1;border-radius:50%;color:#dcfce7;background:rgb(255 255 255/.08)}
+.card .close::before{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -728,8 +730,9 @@ function collapseRows() {
 function renderCard(r, total) {
   card.innerHTML = '';
   const meta = document.createElement('div'); meta.className = 'meta';
-  meta.innerHTML = '<span class="badge">SEV 1</span><span></span>';
-  meta.lastChild.textContent = `Opened ${fmtTime(new Date(incidentStart))}, ${r.source}`;
+  meta.innerHTML = '<span class="badge">SEV 1</span><span></span><button type="button" class="close" aria-label="Close incident card">&times;</button>';
+  meta.children[1].textContent = `Opened ${fmtTime(new Date(incidentStart))}, ${r.source}`;
+  meta.querySelector('.close').onclick = () => card.classList.remove('show');
   const h = document.createElement('h2'); h.textContent = r.title;
   const secs = document.createElement('div'); secs.className = 'secs';
   [['Root cause', r.root_cause], ['Impact', r.impact], ['Fix', r.fix]].forEach(([k, v]) => {
@@ -811,6 +814,7 @@ $('pasteGo').onclick = runPasted;
 document.addEventListener('keydown', e => {
   if (document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey) return;
   const k = e.key.toLowerCase();
+  if (e.key === 'Escape') card.classList.remove('show');
   if (k === 'c') chaos(); else if (k === 'f') resolve(); else if (k === 'p') { e.preventDefault(); $('pasteDlg').showModal(); }
 });
 
