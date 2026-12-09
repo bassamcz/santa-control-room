@@ -328,7 +328,9 @@ header button{height:3.6vh;font-size:1.5vh;padding:0 1vw}
 .card{width:min(80vh,60vw)}
 header{backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0}
 /* christmas lights strung across the rack */
-.lights{position:absolute;left:1.5%;width:97%;height:6.5vh;pointer-events:none;z-index:5;overflow:visible}
+.lights{position:absolute;top:0;width:24vw;height:18vw;pointer-events:none;z-index:5;overflow:visible}
+.lights.left{left:0}
+.lights.right{right:0;transform:scaleX(-1)}
 .lights .wire{fill:none;stroke:#1d2a1d;stroke-width:3}
 .lights .b{animation:twinkle 1.6s ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:1;filter:brightness(1.35)}to{opacity:.55;filter:brightness(.8)}}
@@ -337,6 +339,18 @@ header{backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0}
 .vu circle{fill:#141414}
 .card .close{margin-left:auto;height:3.4vh;width:3.4vh;padding:0;justify-content:center;font-size:2.6vh;line-height:1;border-radius:50%;color:#dcfce7;background:rgb(255 255 255/.08)}
 .card .close::before{display:none}
+/* header buttons as rack hardware keys (same look as the deck keys in the photo) */
+header button{font-family:VT323,"JetBrains Mono",monospace;font-size:2vh;letter-spacing:.06em;text-transform:uppercase;color:#1b1b18;
+  background:linear-gradient(#d9d8cc,#a9a89c 55%,#8f8e83);border:1px solid #1a1a17;border-radius:3px;backdrop-filter:none;
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.7),inset 0 -2px 0 rgb(0 0 0/.25),0 3px 0 #141412,0 4px 6px rgb(0 0 0/.6);transition:transform .08s,box-shadow .08s}
+header button:hover{background:linear-gradient(#e6e5da,#b5b4a8 55%,#99988d)}
+header button:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 1px 0 #141412,0 2px 3px rgb(0 0 0/.6)}
+header button.primary{color:#fff6f0;background:linear-gradient(#e0483f,#a8231d 55%,#861a15);border-color:#2a0c0a}
+header button.primary:hover{background:linear-gradient(#ea5a50,#b52a23 55%,#921d17)}
+header #fixBtn{color:#effff2;background:linear-gradient(#4fc46a,#23863a 55%,#1a6a2d);border-color:#0b2a12}
+header #fixBtn:hover{background:linear-gradient(#5fd27a,#2a9644 55%,#1f7633)}
+header button kbd{font-family:VT323,monospace;font-size:1.6vh;color:inherit;border-color:currentColor;opacity:.55}
+header button::before{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -818,20 +832,24 @@ document.addEventListener('keydown', e => {
   if (k === 'c') chaos(); else if (k === 'f') resolve(); else if (k === 'p') { e.preventDefault(); $('pasteDlg').showModal(); }
 });
 
-// christmas lights: a sagging wire with coloured bulbs, two strands over the rack
-[[8.6, 22], [38.8, 22]].forEach(([top, n]) => {
-  const W = 1000, H = 60, cols = ['#ff3b3b', '#ffd23b', '#3bff6e', '#3bb4ff', '#ff8a3b'];
-  let wire = 'M0 4', bulbs = '';
-  for (let i = 0; i < n; i++) {
-    const x0 = i * W / n, x1 = (i + 1) * W / n, mx = (x0 + x1) / 2;
-    wire += ` Q${mx.toFixed(1)} 30 ${x1.toFixed(1)} 4`;
-    const c = cols[i % cols.length], y = 16;
-    bulbs += `<g class="b" style="animation-delay:${(i * 0.37 % 1.6).toFixed(2)}s"><circle cx="${mx}" cy="${y + 14}" r="22" fill="${c}" opacity=".55" filter="url(#glow)"/><rect x="${mx - 5}" y="${y}" width="10" height="6" rx="1" fill="#2a2a2a"/><ellipse cx="${mx}" cy="${y + 15}" rx="7" ry="11" fill="${c}"/><ellipse cx="${mx - 2}" cy="${y + 11}" rx="2" ry="3.5" fill="#fff" opacity=".7"/></g>`;
+// christmas lights: pointy C9 bulbs draped across the top-left and top-right corners only
+['left', 'right'].forEach(side => {
+  const W = 400, H = 300, cols = ['#ff3b3b', '#ffd23b', '#3bff6e', '#3bb4ff', '#ff8a3b'];
+  const P0 = [395, 8], P1 = [70, 70], P2 = [8, 295];          // top edge to side edge, sagging into the corner
+  const q = (t, k) => (1 - t) ** 2 * P0[k] + 2 * (1 - t) * t * P1[k] + t * t * P2[k];
+  let bulbs = '';
+  for (let i = 1; i < 12; i++) {
+    const t = i / 12, x = q(t, 0), y = q(t, 1), c = cols[i % cols.length];
+    bulbs += `<g class="b" style="animation-delay:${(i * 0.37 % 1.6).toFixed(2)}s" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">`
+      + `<ellipse cx="0" cy="22" rx="20" ry="26" fill="${c}" opacity=".55" filter="url(#glow-${side})"/>`
+      + `<rect x="-5" y="0" width="10" height="8" rx="1" fill="#2a2a2a"/>`
+      + `<path d="M-7 8 C-11 18 -6 30 0 40 C6 30 11 18 7 8 Z" fill="${c}"/>`
+      + `<path d="M-3 12 C-5 18 -3 24 -1 28" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/></g>`;
   }
   const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('class', 'lights'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
-  svg.style.top = top + '%';
-  svg.innerHTML = `<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="7"/></filter></defs><path class="wire" d="${wire}"/>` + bulbs;
+  svg.setAttribute('class', 'lights ' + side); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = `<defs><filter id="glow-${side}" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="8"/></filter></defs>`
+    + `<path class="wire" d="M${P0} Q${P1} ${P2}"/>` + bulbs;
   app.append(svg);
 });
 
