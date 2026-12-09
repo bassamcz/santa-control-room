@@ -154,6 +154,7 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;padding:24px;mi
 .svc .m-inc{display:none;color:var(--warn)}
 .svc.hit .m-calm{display:none}
 .svc.hit .m-inc{display:inline}
+.svc:not(.hit) .dot{visibility:hidden}
 .svc.hit[data-s=crit] .dot{background:var(--crit)}
 .svc.hit[data-s=warn] .dot{background:var(--warn)}
 .svc.hit[data-s=crit] .m-inc{color:var(--crit)}
