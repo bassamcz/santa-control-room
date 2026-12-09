@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Santa's Control Room</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Silkscreen:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -18,62 +19,69 @@ button.primary:hover{background:rgb(var(--accent-rgb)/.38)}
 #fixBtn{background:rgb(239 68 68/.22);border-color:rgb(239 68 68/.5)}#fixBtn:hover{background:rgb(239 68 68/.34)}
 kbd{font:500 11px/16px "JetBrains Mono",monospace;padding:0 4px;border:1px solid rgb(255 255 255/.2);border-radius:4px;opacity:.7}
 button:not(.primary) kbd{border-color:var(--line)}
-.app{display:grid;grid-template-rows:56px 1fr;height:100vh;min-height:720px}
+.app{display:grid;grid-template-rows:56px minmax(0,1fr);height:100vh;min-height:720px}
 header{display:flex;align-items:center;gap:12px;padding:0 24px;background:rgb(9 9 11/.6);backdrop-filter:blur(24px) saturate(170%);border-bottom:1px solid rgb(255 255 255/.08)}
 .app::before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(34% 40% at 24% 22%,rgb(214 224 240/.075),transparent 100%),linear-gradient(118deg,transparent 26%,rgb(214 224 240/.035) 46%,transparent 68%);animation:drift 34s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(-4%,-3%,0)}to{transform:translate3d(5%,4%,0)}}
 header h1{font:600 14px/20px Inter;letter-spacing:-.01em}
 .status{display:flex;align-items:center;gap:8px;color:var(--muted);margin-left:8px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);transition:background .3s var(--ease)}
 .incident-on .status .dot{background:var(--crit)}
 .clock{font:400 12px "JetBrains Mono",monospace;color:var(--muted);margin-left:auto}
-main{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);gap:24px;padding:24px;min-height:0}
-.cams{display:grid;grid-template-rows:1fr auto;gap:24px;min-height:0}
-.cam{position:relative;border:1px solid rgb(255 255 255/.09);border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}
-.cam.hero{aspect-ratio:auto;min-height:0}
-.cam.hero video{object-position:center 20%}
+
+/* page: cams row on top, ops row below. Nothing scrolls at 1280x720 or 1440x900. */
+main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;padding:24px;min-height:0}
+.cams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;min-height:0}
+.cam{position:relative;align-self:start;border:1px solid rgb(255 255 255/.09);border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.cam video{object-position:center 20%}
 .cam img,.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.035);transition:opacity .3s var(--ease)}
 .cam img.panic,.cam video.panic{opacity:0}
 .incident-on .cam img.panic,.incident-on .cam video.panic{opacity:1}
-.cam:nth-child(2) img{transition-delay:.15s}.cam:nth-child(3) img{transition-delay:.3s}
+.cam:nth-child(2) img{transition-delay:.15s}.cam:nth-child(3) img{transition-delay:.3s}.cam:nth-child(4) img{transition-delay:.45s}
 .cam::after{content:"";position:absolute;inset:0;border:1px solid var(--crit);border-radius:16px;opacity:0;pointer-events:none}
 .incident-on .cam::after{animation:pulse 2s var(--ease) infinite}
 @keyframes pulse{50%{opacity:1}}
 .camtag{position:absolute;right:10px;bottom:10px;font:500 11px/16px Inter,sans-serif;background:rgba(9,9,11,.8);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
 .incident-on .camtag{color:var(--crit)}
-.small{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-aside{display:grid;grid-template-rows:auto 1fr;gap:24px;min-height:0}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.kpi{padding:20px;border:1px solid rgb(255 255 255/.09);border-radius:16px;background:rgb(255 255 255/.035);box-shadow:inset 0 1px 0 rgb(255 255 255/.05)}
 
+.ops{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:24px;min-height:0}
+.feed-col{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;min-height:0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.kpi{padding:20px;border:1px solid rgb(255 255 255/.09);border-radius:16px;background:rgb(255 255 255/.035);box-shadow:inset 0 1px 0 rgb(255 255 255/.05)}
 .kpi label{display:block;color:var(--muted);font-size:13px;font-weight:500;line-height:20px}
 .kpi output{display:block;font:700 28px/36px Inter;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:4px;transition:color .3s var(--ease)}
 .kpi output.bad{color:var(--crit)}
+
 .panel{border:1px solid rgb(255 255 255/.09);border-radius:16px;overflow:hidden;background:rgb(255 255 255/.035);box-shadow:inset 0 1px 0 rgb(255 255 255/.05);display:flex;flex-direction:column;min-height:0;position:relative}
 .panel-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgb(255 255 255/.08);color:var(--muted);font-size:13px}
-.log{flex:1;overflow:hidden;padding:8px 0;font:400 12px/18px "JetBrains Mono",monospace;display:flex;flex-direction:column;justify-content:flex-start}
+.panel-head #panelTitle{color:var(--text);font-weight:600}
+
+/* event feed: calm log, storm rows, and the incident card that replaces the log */
+.log{flex:1;min-height:0;overflow:hidden;padding:8px 0;font:400 12px/18px "JetBrains Mono",monospace;display:flex;flex-direction:column;justify-content:flex-start}
 .row{display:grid;grid-template-columns:64px 104px 40px minmax(0,1fr);gap:8px;padding:1px 16px;white-space:nowrap;color:var(--muted)}
 .row span:last-child{overflow:hidden;text-overflow:ellipsis}
 .row.crit{color:var(--text)}.row.crit .sev{color:var(--crit)}
 .row.warn .sev{color:var(--warn)}.row.ok .sev{color:var(--ok)}
 .row.new{animation:in .15s var(--ease)}
 @keyframes in{from{opacity:0;transform:translateY(-4px)}}
-.card{position:absolute;left:0;right:0;top:53px;bottom:0;overflow:auto;border:0;background:#111113;padding:20px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.card{position:absolute;left:0;right:0;top:53px;bottom:0;overflow:auto;background:#111113;padding:20px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:24px;align-content:start;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .card.show{opacity:1;transform:none;pointer-events:auto}
 .panel:has(.card.show) .log{opacity:0;transition:opacity .3s var(--ease) .3s}
-.card .meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;line-height:16px}
+.card>.meta{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;line-height:16px}
 .badge{font:600 12px/16px Inter;padding:2px 10px;border-radius:999px;border:0;background:rgba(239,68,68,.15);color:var(--crit)}
 .card.resolved .badge{background:rgba(34,197,94,.15);color:var(--ok)}
-.card h2{font:600 18px/28px Inter;margin:12px 0 4px;letter-spacing:-.01em}
-.card .sec{padding:12px 0;border-top:1px solid rgb(255 255 255/.08)}
-.card .sec b{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:16px;margin-bottom:4px}
+.card>h2{grid-column:1/-1;grid-row:2;font:600 18px/28px Inter;margin:10px 0 8px;letter-spacing:-.01em}
+.card .secs{grid-column:1;grid-row:3;min-width:0}
+.card .sec{padding:10px 0;border-top:1px solid rgb(255 255 255/.08)}
+.card .sec b{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:16px;margin-bottom:2px}
 .card .sec p{line-height:20px}
-.card .foot{display:flex;gap:32px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.card .side{grid-column:2;grid-row:3;min-width:0;display:flex;flex-direction:column}
+.card .groups{padding-top:10px;border-top:1px solid rgb(255 255 255/.08)}
+.card .foot{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 .card .stat b{display:block;font:600 16px/24px Inter;font-variant-numeric:tabular-nums}
 .card .stat span{display:block;color:var(--muted);font-size:12px;line-height:16px}
-.groups{padding-top:12px;border-top:1px solid var(--line);margin-top:12px}
 .groups>b{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:16px;margin-bottom:8px}
-.g{display:grid;grid-template-columns:176px minmax(0,1fr) 28px;gap:12px;align-items:center;font:400 12px/20px "JetBrains Mono",monospace;color:var(--muted)}
+.g{display:grid;grid-template-columns:132px minmax(0,1fr) 28px;gap:10px;align-items:center;font:400 12px/20px "JetBrains Mono",monospace;color:var(--muted)}
 .g i{display:block;height:6px;border-radius:999px;background:var(--crit);opacity:.85;transform-origin:left;animation:grow .6s var(--ease) both}
 .g.warn i{background:var(--warn)}
 .g.root{color:var(--text)}
@@ -82,6 +90,41 @@ aside{display:grid;grid-template-rows:auto 1fr;gap:24px;min-height:0}
 @keyframes grow{from{transform:scaleX(0)}}
 .skeleton{height:12px;border-radius:3px;background:var(--line);margin:8px 0;animation:sk 1s ease-in-out infinite alternate}
 @keyframes sk{to{opacity:.4}}
+
+/* services: right column, one row per service, red or amber while the incident runs */
+.services{min-height:0}
+.svc-list{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(44px,1fr);overflow:hidden}
+/* short screens (720p): keep the incident card inside the panel, no scrolling */
+@media (max-height:880px){
+  .app{grid-template-rows:48px minmax(0,1fr)}
+  header{gap:10px}
+  .kpi{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .kpi label{margin:0}
+  .kpi output{margin-top:0}
+  .feed-col .panel-head{padding:12px 20px}
+  .card{padding:14px 20px}
+  .card>h2{font:600 16px/24px Inter;margin:2px 0 0}
+  .card .sec{padding:4px 0}
+  .card .sec b{margin-bottom:0}
+  .card .sec p{line-height:18px}
+  .card .foot{padding-top:8px}
+  .card .stat b{font:600 16px/20px Inter}
+  .card .groups{padding-top:8px}
+  .groups>b{margin-bottom:6px}
+  .g{line-height:16px}
+}
+.svc{display:grid;grid-template-columns:8px 112px minmax(0,1fr) 104px;align-items:center;gap:12px;padding:0 20px;border-top:1px solid rgb(255 255 255/.06);font:400 12px/16px "JetBrains Mono",monospace;color:var(--muted)}
+.svc:first-child{border-top:0}
+.svc .name{color:var(--text)}
+.svc .owner{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svc>span:nth-child(3){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.svc .m-inc{display:none;color:var(--warn)}
+.svc.hit .m-calm{display:none}
+.svc.hit .m-inc{display:inline}
+.svc.hit[data-s=crit] .dot{background:var(--crit)}
+.svc.hit[data-s=warn] .dot{background:var(--warn)}
+.svc.hit[data-s=crit] .m-inc{color:var(--crit)}
+
 dialog{margin:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:24px;width:560px}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h3{font:600 14px/20px Inter;margin-bottom:4px}
@@ -106,25 +149,37 @@ input{height:32px;margin-bottom:12px}
   </header>
   <main>
     <section class="cams">
-      <div class="cam hero"><video class="calm" id="vCalm" src="assets/belt-calm.mp4" poster="assets/belt-calm.png" autoplay loop muted playsinline></video><video class="panic" id="vPanic" src="assets/belt-panic.mp4" poster="assets/belt-calm.png" muted playsinline preload="auto"></video><span class="camtag" id="tag0">belt-motor ok</span></div>
-      <div class="small">
-        <div class="cam"><img class="calm" src="assets/pipes-calm.png" alt="Pipes cam, calm"><img class="panic" src="assets/pipes-panic.png" alt="Pipes cam, incident"><span class="camtag" id="tag1">pressure 3.2 bar</span></div>
-        <div class="cam"><img class="calm" src="assets/furnace-calm.png" alt="Furnace cam, calm"><img class="panic" src="assets/furnace-panic.png" alt="Furnace cam, incident"><span class="camtag" id="tag2">furnace 640C</span></div>
-        <div class="cam"><img class="calm" src="assets/office-calm.png" alt="Office cam, calm"><img class="panic" src="assets/office-panic.png" alt="Office cam, incident"><span class="camtag" id="tag3">letters-api 200</span></div>
-      </div>
+      <div class="cam"><video class="calm" id="vCalm" src="assets/belt-calm.mp4" poster="assets/belt-calm.png" autoplay loop muted playsinline></video><video class="panic" id="vPanic" src="assets/belt-panic.mp4" poster="assets/belt-calm.png" muted playsinline preload="auto"></video><span class="camtag" id="tag0">belt-motor ok</span></div>
+      <div class="cam"><img class="calm" src="assets/pipes-calm.png" alt="Pipes cam, calm"><img class="panic" src="assets/pipes-panic.png" alt="Pipes cam, incident"><span class="camtag" id="tag1">pressure 3.2 bar</span></div>
+      <div class="cam"><img class="calm" src="assets/furnace-calm.png" alt="Furnace cam, calm"><img class="panic" src="assets/furnace-panic.png" alt="Furnace cam, incident"><span class="camtag" id="tag2">furnace 640C</span></div>
+      <div class="cam"><img class="calm" src="assets/office-calm.png" alt="Office cam, calm"><img class="panic" src="assets/office-panic.png" alt="Office cam, incident"><span class="camtag" id="tag3">letters-api 200</span></div>
     </section>
-    <aside>
-      <div class="kpis">
-        <div class="kpi"><label>Gifts per hour</label><output id="kGifts">1,240</output></div>
-        <div class="kpi"><label>Open incidents</label><output id="kInc">0</output></div>
-        <div class="kpi"><label>Alerts, last 5 min</label><output id="kAlerts">0</output></div>
+    <section class="ops">
+      <div class="feed-col">
+        <div class="kpis">
+          <div class="kpi"><label>Gifts per hour</label><output id="kGifts">1,240</output></div>
+          <div class="kpi"><label>Open incidents</label><output id="kInc">0</output></div>
+          <div class="kpi"><label>Alerts, last 5 min</label><output id="kAlerts">0</output></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><span id="panelTitle">Event log</span><span id="panelMeta">streaming</span></div>
+          <div class="log" id="log"></div>
+          <div class="card" id="card"></div>
+        </div>
       </div>
-      <div class="panel">
-        <div class="panel-head"><span id="panelTitle">Event log</span><span id="panelMeta">streaming</span></div>
-        <div class="log" id="log"></div>
-        <div class="card" id="card"></div>
-      </div>
-    </aside>
+      <aside class="panel services">
+        <div class="panel-head"><span>Services</span><span>7 monitored</span></div>
+        <div class="svc-list">
+          <div class="svc" data-s="crit"><span class="dot"></span><span class="name">belt-motor</span><span><span class="m-calm">rpm 1180, nominal</span><span class="m-inc">stalled, torque 95%</span></span><span class="owner">ops-belt</span></div>
+          <div class="svc" data-s="crit"><span class="dot"></span><span class="name">gift-chute</span><span><span class="m-calm">3,140 gifts/h</span><span class="m-inc">blocked</span></span><span class="owner">ops-belt</span></div>
+          <div class="svc" data-s="warn"><span class="dot"></span><span class="name">wrap-station</span><span><span class="m-calm">batch 4410 wrapped</span><span class="m-inc">retry 3/3 failed</span></span><span class="owner">ops-wrap</span></div>
+          <div class="svc" data-s="warn"><span class="dot"></span><span class="name">sleigh-queue</span><span><span class="m-calm">depth 112</span><span class="m-inc">depth 4,812</span></span><span class="owner">logistics</span></div>
+          <div class="svc" data-s="warn"><span class="dot"></span><span class="name">pipes</span><span><span class="m-calm">3.2 bar</span><span class="m-inc">9.1 bar</span></span><span class="owner">facilities</span></div>
+          <div class="svc" data-s="warn"><span class="dot"></span><span class="name">furnace</span><span><span class="m-calm">640C, stable</span><span class="m-inc">912C</span></span><span class="owner">facilities</span></div>
+          <div class="svc" data-s="crit"><span class="dot"></span><span class="name">letters-api</span><span><span class="m-calm">200, 41 ms</span><span class="m-inc">503 upstream timeout</span></span><span class="owner">platform-api</span></div>
+        </div>
+      </aside>
+    </section>
   </main>
 </div>
 
@@ -206,14 +261,26 @@ function chaos() {
     const at = 3000 * Math.sqrt(i / n); // fast first, then slowing
     timers.push(setTimeout(() => {
       const a = { time: fmtTime(new Date()), svc: tpl[0], sev: tpl[1], msg: tpl[2]() };
-      alerts.push(a); addRow(a); countTo($('kAlerts'), ++alertCount, 120);
+      alerts.push(a); addRow(a); markSvc(a); countTo($('kAlerts'), ++alertCount, 120);
     }, at));
   }
   timers.push(setTimeout(() => triage(alerts, true), 3300));
 }
 
+// services panel: a row turns red or amber only when an alert names that service
+const svcRow = name => [...document.querySelectorAll('.svc')].find(r => r.querySelector('.name').textContent === name);
+function markSvc(a) {
+  const row = svcRow(a.svc);
+  if (!row) return;
+  if (!row.classList.contains('hit') || a.sev === 'crit') row.dataset.s = a.sev === 'crit' || row.dataset.s === 'crit' ? 'crit' : 'warn';
+  row.classList.add('hit');
+  row.querySelector('.m-inc').textContent = a.msg;
+}
+function resetSvc() { document.querySelectorAll('.svc').forEach(r => { r.classList.remove('hit'); delete r.dataset.s; }); }
+
 function startIncident() {
   state = 'storm'; incidentStart = Date.now(); alertCount = 0;
+  resetSvc();
   app.classList.add('incident-on');
   const vp = $('vPanic'); vp.currentTime = 0; vp.play().catch(() => {});
   $('statusText').textContent = 'Incident in progress';
@@ -317,7 +384,7 @@ function renderCard(r, total) {
   meta.innerHTML = '<span class="badge">SEV 1</span><span></span>';
   meta.lastChild.textContent = `Opened ${fmtTime(new Date(incidentStart))}, ${r.source}`;
   const h = document.createElement('h2'); h.textContent = r.title;
-  const secs = document.createElement('div');
+  const secs = document.createElement('div'); secs.className = 'secs';
   [['Root cause', r.root_cause], ['Impact', r.impact], ['Fix', r.fix]].forEach(([k, v]) => {
     const s = document.createElement('div'); s.className = 'sec';
     const b = document.createElement('b'); b.textContent = k;
@@ -327,7 +394,9 @@ function renderCard(r, total) {
   const foot = document.createElement('div'); foot.className = 'foot'; foot.id = 'foot';
   const dup = Math.min(total - 1, Number(r.duplicate_count) || total - 1);
   foot.innerHTML = `<div class="stat"><b>${total}</b><span>alerts</span></div><div class="stat"><b>${dup}</b><span>suppressed as duplicates</span></div><div class="stat" id="ttc"></div>`;
-  card.append(meta, h, secs, foot, groupsEl(alerts));
+  const side = document.createElement('div'); side.className = 'side';
+  side.append(groupsEl(alerts), foot);
+  card.append(meta, h, secs, side);
 }
 
 // where the alerts came from: one bar per service, first-failing service marked as root
@@ -355,6 +424,7 @@ function resolve() {
   state = 'calm';
   const secs = Math.round((Date.now() - incidentStart) / 1000);
   app.classList.remove('incident-on');
+  resetSvc();
   $('vCalm').play().catch(() => {});
   $('statusText').textContent = 'All systems normal';
   $('fixBtn').classList.add('hidden'); $('chaosBtn').classList.remove('hidden');
@@ -378,6 +448,7 @@ function runPasted() {
   startIncident();
   alerts = list; log.innerHTML = '';
   list.slice(-60).forEach(a => addRow(a));
+  list.forEach(markSvc);
   alertCount = list.length; countTo($('kAlerts'), alertCount);
   timers.push(setTimeout(() => triage(list, false), 400));
 }
