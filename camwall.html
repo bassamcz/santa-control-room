@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santa Cam Wall</title>
+<meta name="claude:search" content="A preview of four pixel-art security camera feeds from a Christmas workshop, shown as one large camera and three small ones. A toggle switches every feed between a calm state and an incident state, and a grid below compares each calm and panic image side by side. It works like a CCTV wall or monitoring control room mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: night shift monitor wall, terse, a little playful
+   IDEA: a CCTV wall in Santa's control room
+   PICTURE: the cam wall itself, one hero feed plus three small ones
+   COLOUR and TYPE: pine-black ground, snow white, alarm red; Silkscreen labels, Inter text
+   LAYOUT: wall first, toggle under it, pair check grid, then the video plan */
+:root{color-scheme:light dark;--bg:light-dark(#eef1ee,#0d1210);--panel:light-dark(#ffffff,#151c19);--ink:light-dark(#111614,#eef3ef);--mute:light-dark(#56615b,#9aa8a0);--line:light-dark(#d5dcd7,#25302b);--red:#e8251a;--pine:light-dark(#1f6b45,#3fae74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2,.lab{font-family:Silkscreen,monospace;font-weight:400}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;margin:0 0 14px}
+p{margin:0 0 12px;max-width:68ch;color:var(--mute)}
+.wall{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:10px;margin-top:18px}
+.side{display:grid;gap:10px;grid-template-rows:repeat(3,minmax(0,1fr))}
+.cam{position:relative;border-radius:10px;overflow:hidden;border:2px solid var(--line);background:#000;aspect-ratio:16/9}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.cam img.p{opacity:0}
+.panic .cam.hit img.p{opacity:1}.panic .cam.hit img.c{opacity:0}
+.panic .cam.hit{border-color:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 35%,transparent)}}
+.tag{position:absolute;right:8px;bottom:8px;font:12px Silkscreen,monospace;padding:3px 7px;border-radius:5px;background:var(--pine);color:#fff}
+.panic .hit .tag{background:var(--red)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px}
+.pair{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.pair .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pair img{width:100%;border-radius:6px;display:block}
+.pair .lab{font-size:13px;color:var(--mute);margin:6px 0 0}
+.pair h3{margin:0 0 10px;font-size:17px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ok{font:600 13px Inter;color:var(--pine)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:600px){.wall{grid-template-columns:1fr}.side{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}.tag{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.panic .cam.hit{animation:none}.cam img{transition:none}}
+</style>
+</head>
+<body>
+<section class="band">
+<h1>Santa's cam wall</h1>
+<p>Four feeds, one angle each. Calm and panic frames share the same camera so the swap reads as an incident, not a scene cut.</p>
+<div id="wall" class="wall">
+ <div class="cam hit" id="hero"><img class="c" src="preview/belt-calm.png" alt="Belt cam, calm: elves load gifts onto a conveyor into mine carts"><img class="p" src="preview/belt-panic.png" alt="Belt cam, incident: coal on the belt, red siren, smoke"><span class="tag">cam 01 belt</span></div>
+ <div class="side">
+  <div class="cam hit"><img class="c" src="preview/pipes-calm.png" alt="Pipes cam, calm"><img class="p" src="preview/pipes-panic.png" alt="Pipes cam, burst pipe"><span class="tag">cam 02</span></div>
+  <div class="cam hit"><img class="c" src="preview/furnace-calm.png" alt="Furnace cam, calm"><img class="p" src="preview/furnace-panic.png" alt="Furnace cam, overheating"><span class="tag">cam 03</span></div>
+  <div class="cam hit"><img class="c" src="preview/office-calm.png" alt="Office cam, calm"><img class="p" src="preview/office-panic.png" alt="Office cam, letter avalanche"><span class="tag">cam 04</span></div>
+ </div>
+</div>
+<div class="ctl">
+ <button id="calm" aria-pressed="true">Calm</button>
+ <button id="chaos" aria-pressed="false">Chaos monkey</button>
+ <button id="belt" aria-pressed="false">Only belt breaks</button>
+</div>
+<p class="note">"Only belt breaks" is the demo story: one cam goes red, the other three stay green, so the blast radius is visible at a glance.</p>
+</section>
+
+<section class="band">
+<h2>Same angle check</h2>
+<div class="pairs" id="pairs"></div>
+</section>
+
+<section class="band">
+<h2>Video plan</h2>
+<table>
+<thead><tr><th>Clip</th><th>Mode</th><th>Motion</th><th class="n">Credits</th></tr></thead>
+<tbody id="plan"></tbody>
+</table>
+<p class="note">Cost read from Flow: Omni 1.2 Flash, 720p, 8 s, 48 credits for x2, so about 24 per clip. Balance not checked. Calm loops use the same image as start and end frame, so the camera stays locked and the loop is seamless. Panic and restore clips go between the matching calm and panic stills, so the change happens gradually on camera instead of as a cut.</p>
+</section>
+
+<script>
+{
+const cams=[["belt","Cam 01 belt","Gifts ride the belt, clipboard elf checks them, end elf pulls the lever to swap the full cart for an empty one before a gift drops","Gifts turn to coal, coal piles up and the belt stalls, coal on the floor, clipboard elf panics, other elf runs in circles"],["pipes","Cam 02 pipes","Elf turns the two hand valves a little left and right, looks up at the shared gauge, clipboard elf writes","Gauge in the red, joints burst, valve elf struggles with a stuck wheel, clipboard elf hugs the leaking pipe"],["furnace","Cam 03 furnace","Lever elf tips the cart onto the pile, shovel elf feeds the furnace, clipboard elf watches the gauge","Carts arrive too fast, pressure climbs, shovel elf runs in circles, lever elf holds his head, clipboard elf stares at the dripping valve"],["office","Cam 04 office","Elf brings new paper to the pile, Santa writes, wraps and drops each letter into the empty basket","Alarm, the pile collapses, paper everywhere, Santa panics, elf buried in letters tries to get up"]];
+document.getElementById('pairs').innerHTML=cams.map(([k,n])=>`<div class="pair"><h3>${n}<span class="ok">same angle</span></h3><div class="two"><div><img src="preview/${k}-calm.png" alt="${n} calm"><p class="lab">calm</p></div><div><img src="preview/${k}-panic.png" alt="${n} panic"><p class="lab">panic</p></div></div></div>`).join('');
+document.getElementById('plan').innerHTML=cams.flatMap(([k,n,c,p])=>[[n+' calm','Frames: calm to calm','Loop: '+c],[n+' panic','Frames: calm to panic','Transition, then hold: '+p],[n+' restore','Frames: panic to calm','Characters slowly settle back to normal work']]).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">~24</td></tr>`).join('')+'<tr><td><b>All 12</b></td><td></td><td>Rules for every clip: locked camera, nothing put into a full container, no gifts vanish, no fused characters</td><td class="n"><b>~288</b></td></tr>';
+const wall=document.getElementById('wall'),all=[...wall.querySelectorAll('.cam')],btn={calm:document.getElementById('calm'),chaos:document.getElementById('chaos'),belt:document.getElementById('belt')};
+function set(m){wall.classList.toggle('panic',m!=='calm');all.forEach((c,i)=>c.classList.toggle('hit',m==='chaos'||(m==='belt'&&i===0)||m==='calm'));for(const k in btn)btn[k].setAttribute('aria-pressed',k===m)}
+for(const k in btn)btn[k].onclick=()=>set(k);
+set('calm');
+}
+</script>
+</body>
+</html>

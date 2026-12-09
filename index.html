@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Santa's Control Room</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0D10;--panel:#12151A;--line:#1F242C;--text:#E6E8EB;--muted:#8A93A0;--ok:#3DD68C;--warn:#F5B83D;--crit:#FF4D4D;--accent:#F5B83D;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font:400 13px/20px Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:6px;height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;transition:border-color .15s var(--ease),background .15s var(--ease)}
+button:hover{border-color:#2E3540}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#14110A;font-weight:600}
+button.primary:hover{background:#FFC857}
+kbd{font:500 11px/16px "JetBrains Mono",monospace;padding:0 4px;border:1px solid rgba(0,0,0,.25);border-radius:4px;opacity:.7}
+button:not(.primary) kbd{border-color:var(--line)}
+.app{display:grid;grid-template-rows:56px 1fr;height:100vh;min-height:720px}
+header{display:flex;align-items:center;gap:12px;padding:0 24px;border-bottom:1px solid var(--line)}
+header h1{font:600 14px/20px Inter;letter-spacing:-.01em}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);margin-left:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.incident-on .status .dot{background:var(--crit)}
+.clock{font:400 12px "JetBrains Mono",monospace;color:var(--muted);margin-left:auto}
+main{display:grid;grid-template-columns:62fr 38fr;gap:16px;padding:16px 24px 24px;min-height:0}
+.cams{display:grid;grid-template-rows:1fr auto;gap:16px;min-height:0}
+.cam{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.cam.hero{aspect-ratio:auto;min-height:0}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;transition:opacity .3s var(--ease)}
+.cam img.panic{opacity:0}
+.incident-on .cam img.panic{opacity:1}
+.cam:nth-child(2) img{transition-delay:.15s}.cam:nth-child(3) img{transition-delay:.3s}
+.cam::after{content:"";position:absolute;inset:0;border:1px solid var(--crit);border-radius:4px;opacity:0;pointer-events:none}
+.incident-on .cam::after{animation:pulse 2s var(--ease) infinite}
+@keyframes pulse{50%{opacity:1}}
+.camtag{position:absolute;right:8px;bottom:8px;font:500 11px/16px "JetBrains Mono",monospace;background:rgba(11,13,16,.8);border:1px solid var(--line);border-radius:4px;padding:2px 8px;color:var(--muted)}
+.incident-on .camtag{color:var(--crit)}
+.small{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+aside{display:grid;grid-template-rows:auto 1fr;gap:16px;min-height:0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.kpi{padding:16px}
+.kpi+.kpi{border-left:1px solid var(--line)}
+.kpi label{display:block;color:var(--muted);font-size:12px;line-height:16px}
+.kpi output{display:block;font:600 28px/36px Inter;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:4px;transition:color .3s var(--ease)}
+.kpi output.bad{color:var(--crit)}
+.panel{border:1px solid var(--line);border-radius:6px;background:var(--panel);display:flex;flex-direction:column;min-height:0;position:relative}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
+.log{flex:1;overflow:hidden;padding:8px 0;font:400 12px/18px "JetBrains Mono",monospace;display:flex;flex-direction:column;justify-content:flex-start}
+.row{display:grid;grid-template-columns:64px 104px 40px 1fr;gap:8px;padding:1px 16px;white-space:nowrap;color:var(--muted)}
+.row span:last-child{overflow:hidden;text-overflow:ellipsis}
+.row.crit{color:var(--text)}.row.crit .sev{color:var(--crit)}
+.row.warn .sev{color:var(--warn)}.row.ok .sev{color:var(--ok)}
+.row.new{animation:in .15s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}}
+.card{position:absolute;left:16px;right:16px;top:57px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:16px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.card.show{opacity:1;transform:none;pointer-events:auto}
+.card .meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.badge{font:500 11px/16px "JetBrains Mono",monospace;padding:2px 6px;border-radius:4px;border:1px solid var(--crit);color:var(--crit)}
+.card.resolved .badge{border-color:var(--ok);color:var(--ok)}
+.card h2{font:600 16px/24px Inter;margin:8px 0 16px;letter-spacing:-.01em}
+.card dl{display:grid;grid-template-columns:96px 1fr;gap:8px 12px}
+.card dt{color:var(--muted)}
+.card .foot{display:flex;gap:24px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.card .foot b{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums}
+.skeleton{height:12px;border-radius:3px;background:var(--line);margin:8px 0;animation:sk 1s ease-in-out infinite alternate}
+@keyframes sk{to{opacity:.4}}
+dialog{margin:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:24px;width:560px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{font:600 14px/20px Inter;margin-bottom:4px}
+dialog p{color:var(--muted);margin-bottom:16px}
+textarea,input{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:400 12px/18px "JetBrains Mono",monospace}
+textarea{height:240px;resize:vertical}
+input{height:32px;margin-bottom:12px}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <h1>Santa's Control Room</h1>
+    <div class="status"><span class="dot"></span><span id="statusText">All systems normal</span></div>
+    <span class="clock" id="clock"></span>
+    <button id="keyBtn" title="Grok API key">Grok key</button>
+    <button id="pasteBtn">Paste alerts <kbd>P</kbd></button>
+    <button class="primary" id="chaosBtn">Chaos monkey <kbd>C</kbd></button>
+    <button class="primary hidden" id="fixBtn">Resolve <kbd>F</kbd></button>
+  </header>
+  <main>
+    <section class="cams">
+      <div class="cam hero"><img class="calm" src="assets/belt-calm.png" alt="Belt cam, calm"><img class="panic" src="assets/belt-panic.png" alt="Belt cam, incident"><span class="camtag" id="tag0">belt-motor ok</span></div>
+      <div class="small">
+        <div class="cam"><img class="calm" src="assets/pipes-calm.png" alt="Pipes cam, calm"><img class="panic" src="assets/pipes-panic.png" alt="Pipes cam, incident"><span class="camtag" id="tag1">pressure 3.2 bar</span></div>
+        <div class="cam"><img class="calm" src="assets/furnace-calm.png" alt="Furnace cam, calm"><img class="panic" src="assets/furnace-panic.png" alt="Furnace cam, incident"><span class="camtag" id="tag2">furnace 640C</span></div>
+        <div class="cam"><img class="calm" src="assets/office-calm.png" alt="Office cam, calm"><img class="panic" src="assets/office-panic.png" alt="Office cam, incident"><span class="camtag" id="tag3">letters-api 200</span></div>
+      </div>
+    </section>
+    <aside>
+      <div class="kpis">
+        <div class="kpi"><label>Gifts per hour</label><output id="kGifts">1,240</output></div>
+        <div class="kpi"><label>Open incidents</label><output id="kInc">0</output></div>
+        <div class="kpi"><label>Alerts, last 5 min</label><output id="kAlerts">0</output></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span id="panelTitle">Event log</span><span id="panelMeta">streaming</span></div>
+        <div class="log" id="log"></div>
+        <div class="card" id="card"></div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<dialog id="pasteDlg">
+  <h3>Paste alerts</h3>
+  <p>Any format: Prometheus or PagerDuty JSON, Datadog export, or plain log lines.</p>
+  <textarea id="pasteBox" spellcheck="false" placeholder="2026-12-09T14:02:11Z checkout-api CRITICAL p99 latency 4200ms&#10;2026-12-09T14:02:12Z payments-db CRITICAL connection pool exhausted&#10;..."></textarea>
+  <div class="actions"><button id="pasteCancel">Cancel</button><button class="primary" id="pasteGo">Triage</button></div>
+</dialog>
+
+<dialog id="keyDlg">
+  <h3>Grok API key</h3>
+  <p>Stored only in this browser. Without a key, triage uses the built-in grouping.</p>
+  <input id="keyInput" type="password" placeholder="xai-..." autocomplete="off">
+  <input id="modelInput" placeholder="Model, e.g. grok-4">
+  <div class="actions"><button id="keyCancel">Cancel</button><button class="primary" id="keySave">Save</button></div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const app = $('app'), log = $('log'), card = $('card');
+let state = 'calm', incidentStart = 0, alerts = [], alertCount = 0, timers = [];
+
+const fmtTime = d => d.toTimeString().slice(0, 8);
+setInterval(() => $('clock').textContent = fmtTime(new Date()) + ' CET', 1000);
+
+function addRow(a, cls = '') {
+  const r = document.createElement('div');
+  r.className = `row ${a.sev} new ${cls}`;
+  [a.time, a.svc, a.sev === 'crit' ? 'CRIT' : a.sev === 'warn' ? 'WARN' : a.sev === 'ok' ? 'OK' : 'INFO', a.msg]
+    .forEach((t, i) => { const s = document.createElement('span'); s.textContent = t; if (i === 2) s.className = 'sev'; r.append(s); });
+  log.prepend(r);
+  while (log.children.length > 60) log.lastChild.remove();
+  return r;
+}
+
+// calm heartbeat
+const calmLines = [
+  ['belt-motor', 'rpm 1180, nominal'], ['wrap-station', 'batch 4410 wrapped'], ['pipes', 'pressure 3.2 bar'],
+  ['furnace', 'temp 640C, stable'], ['letters-api', 'GET /letters 200 41ms'], ['sleigh-queue', 'depth 112']
+];
+let calmI = 0;
+setInterval(() => {
+  if (state !== 'calm') return;
+  const [svc, msg] = calmLines[calmI++ % calmLines.length];
+  addRow({ time: fmtTime(new Date()), svc, sev: 'info', msg });
+}, 1500);
+
+function countTo(el, to, ms = 600) {
+  const from = parseInt(el.textContent.replace(/,/g, '')) || 0, t0 = performance.now();
+  const step = now => {
+    const p = Math.min(1, (now - t0) / ms), v = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+    el.textContent = v.toLocaleString('en-US');
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// fake storm: one root cause (belt motor) cascading into duplicates downstream
+const stormTemplates = [
+  ['belt-motor', 'crit', () => `belt-motor timeout after 30000ms`],
+  ['belt-motor', 'crit', () => `belt-motor stalled, torque ${90 + rnd(9)}%`],
+  ['gift-chute', 'crit', () => `chute blocked, input rate ${300 + rnd(200)}/min`],
+  ['wrap-station', 'warn', () => `wrap-station retry 3/3 failed`],
+  ['sleigh-queue', 'warn', () => `queue depth ${4000 + rnd(900)} > 1000`],
+  ['pipes', 'warn', () => `pipe-pressure ${(8.5 + Math.random()).toFixed(1)} bar`],
+  ['furnace', 'warn', () => `furnace temp ${880 + rnd(60)}C`],
+  ['letters-api', 'crit', () => `letters-api 503 upstream timeout`],
+];
+const rnd = n => Math.floor(Math.random() * n);
+
+function chaos() {
+  if (state !== 'calm') return;
+  startIncident();
+  alerts = [];
+  const n = 50;
+  for (let i = 0; i < n; i++) {
+    const tpl = i < 3 ? stormTemplates[i] : stormTemplates[rnd(stormTemplates.length)];
+    const at = 3000 * Math.sqrt(i / n); // fast first, then slowing
+    timers.push(setTimeout(() => {
+      const a = { time: fmtTime(new Date()), svc: tpl[0], sev: tpl[1], msg: tpl[2]() };
+      alerts.push(a); addRow(a); countTo($('kAlerts'), ++alertCount, 120);
+    }, at));
+  }
+  timers.push(setTimeout(() => triage(alerts, true), 3300));
+}
+
+function startIncident() {
+  state = 'storm'; incidentStart = Date.now(); alertCount = 0;
+  app.classList.add('incident-on');
+  $('statusText').textContent = 'Incident in progress';
+  $('chaosBtn').classList.add('hidden'); $('fixBtn').classList.remove('hidden');
+  $('kGifts').classList.add('bad'); countTo($('kGifts'), 0, 1200);
+  $('kInc').classList.add('bad'); $('kInc').textContent = '1';
+  ['belt-motor stalled', 'pressure 9.1 bar', 'furnace 912C', 'letters-api 503'].forEach((t, i) => $('tag' + i).textContent = t);
+  $('panelTitle').textContent = 'Alert storm'; $('panelMeta').textContent = 'receiving';
+  card.classList.remove('show', 'resolved');
+}
+
+// ---- triage ----
+function parseAlerts(text) {
+  text = text.trim();
+  try {
+    let j = JSON.parse(text);
+    if (!Array.isArray(j)) j = j.alerts || j.data || j.events || j.incidents || [j];
+    return j.map(o => {
+      const l = o.labels || {}, ann = o.annotations || {};
+      return {
+        time: (o.startsAt || o.timestamp || o.created_at || o.date || '').toString().slice(11, 19) || '--:--:--',
+        svc: (l.service || l.job || o.service?.summary || o.service || o.host || l.alertname || 'unknown').toString(),
+        sev: /crit|high|p1|error|fatal/i.test(l.severity || o.severity || o.priority || o.urgency || o.alert_type || '') ? 'crit' : 'warn',
+        msg: (ann.summary || ann.description || o.title || o.message || o.summary || l.alertname || JSON.stringify(o)).toString()
+      };
+    });
+  } catch {
+    return text.split('\n').filter(s => s.trim()).map(line => {
+      const time = (line.match(/\d{2}:\d{2}:\d{2}/) || ['--:--:--'])[0];
+      const sev = /crit|error|fatal|fail|5\d\d|timeout|down/i.test(line) ? 'crit' : 'warn';
+      const rest = line.replace(/^\S*\d{2}:\d{2}:\d{2}\S*\s*/, '').replace(/\b(CRITICAL|CRIT|ERROR|WARN(ING)?|INFO)\b:?\s*/i, '');
+      const svc = (rest.match(/^[\w.\-\/]+/) || ['unknown'])[0];
+      return { time, svc, sev, msg: rest.slice(svc.length).trim() || rest };
+    });
+  }
+}
+
+// Local grouping, used when Grok is unavailable: duplicates share service + message shape.
+function localTriage(list, fake) {
+  const shape = a => a.svc + '|' + a.msg.toLowerCase().replace(/\d+(\.\d+)?/g, '#');
+  const groups = new Set(list.map(shape));
+  const bySvc = {};
+  list.forEach(a => (bySvc[a.svc] = (bySvc[a.svc] || 0) + 1));
+  const first = list[0] || { svc: 'unknown', msg: '' };
+  const affected = Object.keys(bySvc).filter(s => s !== first.svc);
+  if (fake) return {
+    title: 'Gift chute jammed, belt motor stalled',
+    root_cause: 'Coal entering the gift chute blocked it. The belt motor stalled under load and timed out.',
+    impact: 'Gift output at 0 per hour. Wrapping, the sleigh queue and letters-api are failing downstream.',
+    fix: 'Clear the chute, reset the belt-motor breaker, then drain the sleigh queue.',
+    duplicate_count: list.length - 1, unique: groups.size, source: 'built-in'
+  };
+  return {
+    title: `${first.svc}: ${first.msg}`.slice(0, 90),
+    root_cause: `First failure was ${first.svc} at ${first.time}. ${affected.length ? 'Later alerts follow from it.' : 'All alerts come from this service.'}`,
+    impact: affected.length ? `Downstream alerts on ${affected.slice(0, 4).join(', ')}.` : `${list.length} alerts on ${first.svc}.`,
+    fix: `Start with ${first.svc}. Check its recent deploys and dependencies before the downstream services.`,
+    duplicate_count: list.length - 1, unique: groups.size, source: 'built-in'
+  };
+}
+
+async function grokTriage(list) {
+  const key = localStorage.getItem('grokKey');
+  if (!key) throw new Error('no key');
+  const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 6000);
+  try {
+    const res = await fetch('https://api.x.ai/v1/chat/completions', {
+      method: 'POST', signal: ctrl.signal,
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+      body: JSON.stringify({
+        model: localStorage.getItem('grokModel') || 'grok-4',
+        temperature: 0.2,
+        messages: [
+          { role: 'system', content: 'You are an SRE on call. Group the alerts into one incident. Reply with JSON only: {"title": string (max 8 words), "root_cause": string (1 sentence), "impact": string (1 sentence), "fix": string (1 sentence, imperative), "duplicate_count": number}. Plain engineer language.' },
+          { role: 'user', content: list.map(a => `${a.time} ${a.svc} ${a.sev.toUpperCase()} ${a.msg}`).join('\n') }
+        ]
+      })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const txt = (await res.json()).choices[0].message.content;
+    const j = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+    if (!j.title || !j.root_cause) throw new Error('bad json');
+    return { ...j, source: 'Grok' };
+  } finally { clearTimeout(to); }
+}
+
+async function triage(list, fake) {
+  state = 'triage';
+  $('panelTitle').textContent = `Grouping ${list.length} alerts`; $('panelMeta').textContent = 'Grok';
+  card.innerHTML = '<div class="skeleton" style="width:30%"></div><div class="skeleton" style="width:70%"></div><div class="skeleton"></div><div class="skeleton" style="width:85%"></div>';
+  card.classList.add('show');
+  collapseRows();
+  let r;
+  try { r = await grokTriage(list); }
+  catch (e) { console.warn('Grok triage fell back to built-in grouping:', e.message); r = localTriage(list, fake); }
+  if (state !== 'triage') return;
+  state = 'incident';
+  renderCard(r, list.length);
+  $('panelTitle').textContent = '1 incident'; $('panelMeta').textContent = `from ${list.length} alerts`;
+}
+
+function collapseRows() {
+  const target = card.getBoundingClientRect();
+  [...log.children].forEach((row, i) => {
+    const b = row.getBoundingClientRect();
+    row.animate([{ transform: 'none', opacity: 1 }, { transform: `translateY(${target.top - b.top}px) scale(.96)`, opacity: 0 }],
+      { duration: 600, delay: i * 6, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+  });
+}
+
+function renderCard(r, total) {
+  card.innerHTML = '';
+  const meta = document.createElement('div'); meta.className = 'meta';
+  meta.innerHTML = '<span class="badge">SEV 1</span><span></span>';
+  meta.lastChild.textContent = `Opened ${fmtTime(new Date(incidentStart))}, summary by ${r.source}`;
+  const h = document.createElement('h2'); h.textContent = r.title;
+  const dl = document.createElement('dl');
+  [['Root cause', r.root_cause], ['Impact', r.impact], ['Fix', r.fix]].forEach(([k, v]) => {
+    const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd);
+  });
+  const foot = document.createElement('div'); foot.className = 'foot'; foot.id = 'foot';
+  const dup = Math.min(total - 1, Number(r.duplicate_count) || total - 1);
+  foot.innerHTML = `<span><b>${total}</b> alerts</span><span><b>${dup}</b> suppressed as duplicates</span><span id="ttc"></span>`;
+  card.append(meta, h, dl, foot);
+}
+
+function resolve() {
+  if (state === 'calm') return;
+  timers.forEach(clearTimeout); timers = [];
+  if (state === 'triage' || state === 'storm') { state = 'incident'; renderCard(localTriage(alerts, true), Math.max(alerts.length, 1)); card.classList.add('show'); }
+  state = 'calm';
+  const secs = Math.round((Date.now() - incidentStart) / 1000);
+  app.classList.remove('incident-on');
+  $('statusText').textContent = 'All systems normal';
+  $('fixBtn').classList.add('hidden'); $('chaosBtn').classList.remove('hidden');
+  $('kGifts').classList.remove('bad'); countTo($('kGifts'), 1240, 1200);
+  $('kInc').classList.remove('bad'); $('kInc').textContent = '0';
+  ['belt-motor ok', 'pressure 3.2 bar', 'furnace 640C', 'letters-api 200'].forEach((t, i) => $('tag' + i).textContent = t);
+  card.classList.add('resolved');
+  card.querySelector('.badge').textContent = 'RESOLVED';
+  $('ttc').innerHTML = `Time to calm <b>${secs} s</b>`;
+  $('panelTitle').textContent = 'Incident resolved'; $('panelMeta').textContent = 'streaming';
+  log.innerHTML = '';
+  addRow({ time: fmtTime(new Date()), svc: 'control-room', sev: 'ok', msg: `incident resolved in ${secs}s` });
+  setTimeout(() => { if (state === 'calm') card.classList.remove('show'); countTo($('kAlerts'), 0, 600); alertCount = 0; }, 6000);
+}
+
+function runPasted() {
+  const list = parseAlerts($('pasteBox').value);
+  $('pasteDlg').close();
+  if (!list.length) return;
+  if (state !== 'calm') resolve();
+  startIncident();
+  alerts = list; log.innerHTML = '';
+  list.slice(-60).forEach(a => addRow(a));
+  alertCount = list.length; countTo($('kAlerts'), alertCount);
+  timers.push(setTimeout(() => triage(list, false), 400));
+}
+
+$('chaosBtn').onclick = chaos;
+$('fixBtn').onclick = resolve;
+$('pasteBtn').onclick = () => $('pasteDlg').showModal();
+$('pasteCancel').onclick = () => $('pasteDlg').close();
+$('pasteGo').onclick = runPasted;
+$('keyBtn').onclick = () => { $('keyInput').value = localStorage.getItem('grokKey') || ''; $('modelInput').value = localStorage.getItem('grokModel') || ''; $('keyDlg').showModal(); };
+$('keyCancel').onclick = () => $('keyDlg').close();
+$('keySave').onclick = () => {
+  const k = $('keyInput').value.trim(), m = $('modelInput').value.trim();
+  k ? localStorage.setItem('grokKey', k) : localStorage.removeItem('grokKey');
+  m ? localStorage.setItem('grokModel', m) : localStorage.removeItem('grokModel');
+  $('keyDlg').close();
+};
+document.addEventListener('keydown', e => {
+  if (document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 'c') chaos(); else if (k === 'f') resolve(); else if (k === 'p') { e.preventDefault(); $('pasteDlg').showModal(); }
+});
+</script>
+</body>
+</html>
