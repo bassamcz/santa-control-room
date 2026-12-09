@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa's Control Room</title>
+<style>
+  :root { --bg:#09090B; --line:#27272A; --text:#FAFAFA; --muted:#A1A1AA; --ok:#22C55E; --crit:#EF4444; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; background:var(--bg); color:var(--text); font-family:Inter, system-ui, sans-serif; overflow:hidden; }
+  .slide { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:6vh 7vw; }
+  .slide.on { display:flex; }
+  h1 { font-size:7vw; font-weight:900; letter-spacing:-0.04em; line-height:1; }
+  h2 { font-size:4.4vw; font-weight:900; letter-spacing:-0.035em; line-height:1.05; margin-bottom:3vh; }
+  p { font-size:2.2vw; color:var(--muted); line-height:1.35; margin-top:2vh; }
+  .mono { font-family:"JetBrains Mono", Menlo, monospace; }
+  .red { color:var(--crit); } .green { color:var(--ok); }
+  img { width:100%; max-height:62vh; object-fit:contain; object-position:left; border:1px solid var(--line); border-radius:12px; }
+  ul { list-style:none; font-size:2.4vw; line-height:1.4; }
+  li { margin-bottom:2.4vh; }
+  li code { display:block; font-family:"JetBrains Mono", Menlo, monospace; font-size:1.7vw; color:var(--ok); }
+  .n { position:fixed; right:2vw; bottom:2vh; font-size:1.2vw; color:var(--muted); font-family:"JetBrains Mono", Menlo, monospace; }
+</style>
+</head>
+<body>
+<section class="slide on">
+  <h1>Your pager fires <span class="red">50 times</span><br>for one broken thing.</h1>
+  <p>The first minutes of an outage go to reading noise instead of fixing it.</p>
+</section>
+<section class="slide">
+  <h2><span class="red">50 alerts</span> in. <span class="green">1 incident</span> out.</h2>
+  <img src="incident.jpg" alt="Incident card with root cause, impact, fix and where the 50 alerts came from">
+  <p>Root cause, impact, fix, and which service failed first.</p>
+</section>
+<section class="slide">
+  <h2>Break it live.</h2>
+  <img src="storm.jpg" alt="Alert storm: every cam red, alerts streaming in">
+  <p>Press <span class="mono">C</span>: chaos monkey jams the gift chute. Press <span class="mono">F</span>: back to calm, with time to calm.</p>
+</section>
+<section class="slide">
+  <h2>Paste your real alerts.</h2>
+  <ul>
+    <li>Prometheus Alertmanager<code>amtool alert query -o json, /api/v2/alerts</code></li>
+    <li>PagerDuty<code>JSON export</code></li>
+    <li>Datadog, Grafana, any log<code>plain text, one alert per line</code></li>
+  </ul>
+  <p>No install. No account. Alerts never leave the page.</p>
+</section>
+<section class="slide">
+  <h1>Try it.</h1>
+  <p class="mono green" style="font-size:4vw;margin-top:4vh">console.bassam.cz</p>
+  <p>Built with Grok Build. Bassam, data analyst, Prague.</p>
+</section>
+<div class="n" id="n"></div>
+<script>
+  const s = [...document.querySelectorAll('.slide')]; let i = 0;
+  const show = k => { s[i].classList.remove('on'); i = Math.max(0, Math.min(s.length - 1, k)); s[i].classList.add('on'); document.getElementById('n').textContent = (i + 1) + ' / ' + s.length; };
+  addEventListener('keydown', e => { if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) show(i + 1); if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1); });
+  addEventListener('click', () => show(i + 1));
+  show(0);
+</script>
+</body>
+</html>

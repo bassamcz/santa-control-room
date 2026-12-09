@@ -1,0 +1,362 @@
+[
+  {
+    "labels": {
+      "alertname": "HighLatency",
+      "service": "checkout-api",
+      "severity": "critical",
+      "instance": "checkout-api-0"
+    },
+    "annotations": {
+      "summary": "p99 latency above 4s"
+    },
+    "startsAt": "2026-12-09T14:02:10Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "DBConnPoolExhausted",
+      "service": "payments-db",
+      "severity": "critical",
+      "instance": "payments-db-1"
+    },
+    "annotations": {
+      "summary": "connection pool exhausted"
+    },
+    "startsAt": "2026-12-09T14:02:11Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "HighErrorRate",
+      "service": "checkout-api",
+      "severity": "critical",
+      "instance": "checkout-api-2"
+    },
+    "annotations": {
+      "summary": "5xx rate above 20%"
+    },
+    "startsAt": "2026-12-09T14:02:12Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "UpstreamTimeout",
+      "service": "cart-svc",
+      "severity": "critical",
+      "instance": "cart-svc-0"
+    },
+    "annotations": {
+      "summary": "timeout calling payments-db"
+    },
+    "startsAt": "2026-12-09T14:02:13Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "HighLatency",
+      "service": "checkout-api",
+      "severity": "critical",
+      "instance": "checkout-api-1"
+    },
+    "annotations": {
+      "summary": "p99 latency above 4s"
+    },
+    "startsAt": "2026-12-09T14:02:14Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "DBConnPoolExhausted",
+      "service": "payments-db",
+      "severity": "critical",
+      "instance": "payments-db-2"
+    },
+    "annotations": {
+      "summary": "connection pool exhausted"
+    },
+    "startsAt": "2026-12-09T14:02:15Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "HighErrorRate",
+      "service": "checkout-api",
+      "severity": "critical",
+      "instance": "checkout-api-0"
+    },
+    "annotations": {
+      "summary": "5xx rate above 20%"
+    },
+    "startsAt": "2026-12-09T14:02:16Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "UpstreamTimeout",
+      "service": "cart-svc",
+      "severity": "critical",
+      "instance": "cart-svc-1"
+    },
+    "annotations": {
+      "summary": "timeout calling payments-db"
+    },
+    "startsAt": "2026-12-09T14:02:17Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "HighLatency",
+      "service": "checkout-api",
+      "severity": "critical",
+      "instance": "checkout-api-2"
+    },
+    "annotations": {
+      "summary": "p99 latency above 4s"
+    },
+    "startsAt": "2026-12-09T14:02:18Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "DBConnPoolExhausted",
+      "service": "payments-db",
+      "severity": "critical",
+      "instance": "payments-db-0"
+    },
+    "annotations": {
+      "summary": "connection pool exhausted"
+    },
+    "startsAt": "2026-12-09T14:02:19Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "HighErrorRate",
+      "service": "checkout-api",
+      "severity": "critical",
+      "instance": "checkout-api-1"
+    },
+    "annotations": {
+      "summary": "5xx rate above 20%"
+    },
+    "startsAt": "2026-12-09T14:02:20Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "UpstreamTimeout",
+      "service": "cart-svc",
+      "severity": "critical",
+      "instance": "cart-svc-2"
+    },
+    "annotations": {
+      "summary": "timeout calling payments-db"
+    },
+    "startsAt": "2026-12-09T14:02:21Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "HighLatency",
+      "service": "checkout-api",
+      "severity": "critical",
+      "instance": "checkout-api-0"
+    },
+    "annotations": {
+      "summary": "p99 latency above 4s"
+    },
+    "startsAt": "2026-12-09T14:02:22Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "DBConnPoolExhausted",
+      "service": "payments-db",
+      "severity": "critical",
+      "instance": "payments-db-1"
+    },
+    "annotations": {
+      "summary": "connection pool exhausted"
+    },
+    "startsAt": "2026-12-09T14:02:23Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "HighErrorRate",
+      "service": "checkout-api",
+      "severity": "critical",
+      "instance": "checkout-api-2"
+    },
+    "annotations": {
+      "summary": "5xx rate above 20%"
+    },
+    "startsAt": "2026-12-09T14:02:24Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "UpstreamTimeout",
+      "service": "cart-svc",
+      "severity": "critical",
+      "instance": "cart-svc-0"
+    },
+    "annotations": {
+      "summary": "timeout calling payments-db"
+    },
+    "startsAt": "2026-12-09T14:02:25Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "HighLatency",
+      "service": "checkout-api",
+      "severity": "critical",
+      "instance": "checkout-api-1"
+    },
+    "annotations": {
+      "summary": "p99 latency above 4s"
+    },
+    "startsAt": "2026-12-09T14:02:26Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "DBConnPoolExhausted",
+      "service": "payments-db",
+      "severity": "critical",
+      "instance": "payments-db-2"
+    },
+    "annotations": {
+      "summary": "connection pool exhausted"
+    },
+    "startsAt": "2026-12-09T14:02:27Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "HighErrorRate",
+      "service": "checkout-api",
+      "severity": "critical",
+      "instance": "checkout-api-0"
+    },
+    "annotations": {
+      "summary": "5xx rate above 20%"
+    },
+    "startsAt": "2026-12-09T14:02:28Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "UpstreamTimeout",
+      "service": "cart-svc",
+      "severity": "critical",
+      "instance": "cart-svc-1"
+    },
+    "annotations": {
+      "summary": "timeout calling payments-db"
+    },
+    "startsAt": "2026-12-09T14:02:29Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "HighLatency",
+      "service": "checkout-api",
+      "severity": "critical",
+      "instance": "checkout-api-2"
+    },
+    "annotations": {
+      "summary": "p99 latency above 4s"
+    },
+    "startsAt": "2026-12-09T14:02:30Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "DBConnPoolExhausted",
+      "service": "payments-db",
+      "severity": "critical",
+      "instance": "payments-db-0"
+    },
+    "annotations": {
+      "summary": "connection pool exhausted"
+    },
+    "startsAt": "2026-12-09T14:02:31Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "HighErrorRate",
+      "service": "checkout-api",
+      "severity": "critical",
+      "instance": "checkout-api-1"
+    },
+    "annotations": {
+      "summary": "5xx rate above 20%"
+    },
+    "startsAt": "2026-12-09T14:02:32Z",
+    "status": {
+      "state": "active"
+    }
+  },
+  {
+    "labels": {
+      "alertname": "UpstreamTimeout",
+      "service": "cart-svc",
+      "severity": "critical",
+      "instance": "cart-svc-2"
+    },
+    "annotations": {
+      "summary": "timeout calling payments-db"
+    },
+    "startsAt": "2026-12-09T14:02:33Z",
+    "status": {
+      "state": "active"
+    }
+  }
+]

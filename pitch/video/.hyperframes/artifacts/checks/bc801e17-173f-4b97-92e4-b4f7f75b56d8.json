@@ -1,0 +1,1237 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 5,
+    "warningCount": 9,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "video_nested_in_timed_element",
+        "severity": "error",
+        "message": "<video> with data-start is nested inside <div id=\"s3\"> which also has data-start. The frame extractor resolves the video's start from its own data-start without the wrapper's offset, while visibility uses the wrapper's window, so the two disagree: the clip shows the wrong source frames and then disappears partway through its slot.",
+        "selector": "#v3",
+        "dataAttributes": {},
+        "sourceFile": "/Users/Bassam/Projects/santa-control-room/pitch/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "A <video> takes no timing from its wrapper: time the <video> and leave the wrapper untimed (remove its data-start; it only places or animates), or move the <video> up to be a direct child of the stage."
+      },
+      {
+        "code": "video_nested_in_timed_element",
+        "severity": "error",
+        "message": "<video> with data-start is nested inside <div id=\"s4\"> which also has data-start. The frame extractor resolves the video's start from its own data-start without the wrapper's offset, while visibility uses the wrapper's window, so the two disagree: the clip shows the wrong source frames and then disappears partway through its slot.",
+        "selector": "#v4",
+        "dataAttributes": {},
+        "sourceFile": "/Users/Bassam/Projects/santa-control-room/pitch/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "A <video> takes no timing from its wrapper: time the <video> and leave the wrapper untimed (remove its data-start; it only places or animates), or move the <video> up to be a direct child of the stage."
+      },
+      {
+        "code": "video_nested_in_timed_element",
+        "severity": "error",
+        "message": "<video> with data-start is nested inside <div id=\"s5\"> which also has data-start. The frame extractor resolves the video's start from its own data-start without the wrapper's offset, while visibility uses the wrapper's window, so the two disagree: the clip shows the wrong source frames and then disappears partway through its slot.",
+        "selector": "#v5",
+        "dataAttributes": {},
+        "sourceFile": "/Users/Bassam/Projects/santa-control-room/pitch/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "A <video> takes no timing from its wrapper: time the <video> and leave the wrapper untimed (remove its data-start; it only places or animates), or move the <video> up to be a direct child of the stage."
+      },
+      {
+        "code": "video_nested_in_timed_element",
+        "severity": "error",
+        "message": "<video> with data-start is nested inside <div id=\"s6\"> which also has data-start. The frame extractor resolves the video's start from its own data-start without the wrapper's offset, while visibility uses the wrapper's window, so the two disagree: the clip shows the wrong source frames and then disappears partway through its slot.",
+        "selector": "#v6",
+        "dataAttributes": {},
+        "sourceFile": "/Users/Bassam/Projects/santa-control-room/pitch/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "A <video> takes no timing from its wrapper: time the <video> and leave the wrapper untimed (remove its data-start; it only places or animates), or move the <video> up to be a direct child of the stage."
+      },
+      {
+        "code": "gsap_non_transform_motion",
+        "severity": "error",
+        "message": "GSAP tween on \"#s2a\" uses motion that snaps to integer device pixels: letterSpacing. Layout and text-reflow properties snap during browser layout; roundProps rounds the tween value. Slow motion or an ease-out tail then stutters under the seek-by-frame capture engine. Animate transforms (x/y/scale/opacity) instead.",
+        "selector": "#s2a",
+        "dataAttributes": {},
+        "sourceFile": "/Users/Bassam/Projects/santa-control-room/pitch/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "do not animate letterSpacing (they reflow text and snap glyph positions): for letterSpacing, split the text into per-character elements and animate each glyph's x (the spread), since uniform scale is NOT equivalent, or hold the final value statically. Transforms interpolate sub-pixel and stay smooth at any speed."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 7 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/Bassam/Projects/santa-control-room/pitch/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s1\"> is a timeline element that contains nested <div id=\"s1t1\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s1",
+        "dataAttributes": {},
+        "sourceFile": "/Users/Bassam/Projects/santa-control-room/pitch/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s2\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s2",
+        "dataAttributes": {},
+        "sourceFile": "/Users/Bassam/Projects/santa-control-room/pitch/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s3\"> is a timeline element that contains nested <div id=\"w3\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s3",
+        "dataAttributes": {},
+        "sourceFile": "/Users/Bassam/Projects/santa-control-room/pitch/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s4\"> is a timeline element that contains nested <div id=\"w4\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s4",
+        "dataAttributes": {},
+        "sourceFile": "/Users/Bassam/Projects/santa-control-room/pitch/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s5\"> is a timeline element that contains nested <div id=\"w5\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s5",
+        "dataAttributes": {},
+        "sourceFile": "/Users/Bassam/Projects/santa-control-room/pitch/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s6\"> is a timeline element that contains nested <h2 id=\"h6\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s6",
+        "dataAttributes": {},
+        "sourceFile": "/Users/Bassam/Projects/santa-control-room/pitch/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s6\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s7\"> is a timeline element that contains nested <div id=\"s7a\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s7",
+        "dataAttributes": {},
+        "sourceFile": "/Users/Bassam/Projects/santa-control-room/pitch/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s7\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "video_slot_outlasts_source",
+        "severity": "warning",
+        "message": "Video \"assets/paste.mp4\" runs out after 11.33s of its 12s slot (source 11.93s, starting 0.6s in). It holds its final frame for the last 0.67s.",
+        "selector": "#v6",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten data-duration to 11.33s, add loop, or use a longer source if this final-frame hold is unintended."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 16.944,
+        "selector": "#t3d",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 101,
+          "top": 891,
+          "right": 221.08,
+          "bottom": 925,
+          "width": 120.08,
+          "height": 34
+        },
+        "containerSelector": "#s3 > div:nth-of-type(6)",
+        "text": "Services",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 12,
+          "end": 19
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 101,
+          "y": 891,
+          "width": 120.08,
+          "height": 34
+        },
+        "firstSeen": 16.944,
+        "lastSeen": 16.944,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.944
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 16.944,
+        "selector": "#t3d",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 101,
+          "top": 891,
+          "right": 221.08,
+          "bottom": 925,
+          "width": 120.08,
+          "height": 34
+        },
+        "containerSelector": "#h3",
+        "text": "Services",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 101,
+          "y": 891,
+          "width": 120.08,
+          "height": 34
+        },
+        "firstSeen": 15.335,
+        "lastSeen": 17.721,
+        "occurrences": 9,
+        "heldMs": 2385.999999999999,
+        "times": [
+          15.335,
+          15.676,
+          16.017,
+          16.358,
+          16.698,
+          16.944,
+          17.039,
+          17.38,
+          17.721
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 30.5,
+        "selector": "#w4",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": -1780,
+          "top": -645,
+          "right": 1580,
+          "bottom": 1245,
+          "width": 3360,
+          "height": 1890
+        },
+        "containerSelector": "#s4",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -1780,
+          "y": -645,
+          "width": 3360,
+          "height": 1890
+        },
+        "firstSeen": 30.5,
+        "lastSeen": 30.5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.5
+        ]
+      }
+    ],
+    "duration": 61,
+    "samples": [
+      3.389,
+      10.167,
+      16.944,
+      23.722,
+      30.5,
+      37.278,
+      44.056,
+      50.833,
+      57.611
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 3,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 3,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.389,
+      16.944,
+      30.5,
+      44.056,
+      57.611
+    ],
+    "checked": 37,
+    "passed": 37
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 61 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"03:02:13CRITgift-chute blocked, output rate 0/min\" (9 words) is on screen 2.33 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes; see references/motion.md.",
+        "text": "03:02:13CRITgift-chute blocked, output rate 0/min",
+        "selector": "#pager > div:nth-of-type(7)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 179.12,
+          "y": 457,
+          "width": 800.43,
+          "height": 35
+        },
+        "time": 3.273,
+        "words": 9,
+        "seconds": 2.328,
+        "floorSeconds": 2.4,
+        "measured": [
+          {
+            "time": 3,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.25,
+            "opacity": 0.31,
+            "heightPx": 35
+          },
+          {
+            "time": 3.375,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 3.5,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 3.625,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 3.75,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.125,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.25,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.375,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.5,
+            "opacity": 0.67,
+            "heightPx": 35
+          },
+          {
+            "time": 5.625,
+            "opacity": 0.44,
+            "heightPx": 35
+          },
+          {
+            "time": 5.75,
+            "opacity": 0.27,
+            "heightPx": 35
+          },
+          {
+            "time": 5.875,
+            "opacity": 0.25,
+            "heightPx": 35
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"03:02:14CRITsleigh-queue depth 4410\" (6 words) is on screen 1.66 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "03:02:14CRITsleigh-queue depth 4410",
+        "selector": "#pager > div:nth-of-type(11)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 176.11,
+          "y": 657,
+          "width": 582.03,
+          "height": 35
+        },
+        "time": 3.938,
+        "words": 6,
+        "seconds": 1.664,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 3.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 4.125,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 4.25,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 4.375,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.125,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.25,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.375,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.5,
+            "opacity": 0.67,
+            "heightPx": 35
+          },
+          {
+            "time": 5.625,
+            "opacity": 0.44,
+            "heightPx": 35
+          },
+          {
+            "time": 5.75,
+            "opacity": 0.27,
+            "heightPx": 35
+          },
+          {
+            "time": 5.875,
+            "opacity": 0.25,
+            "heightPx": 35
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"03:02:14CRITpipes pressure 8.5 bar\" (6 words) is on screen 1.50 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "03:02:14CRITpipes pressure 8.5 bar",
+        "selector": "#pager > div:nth-of-type(12)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 162.01,
+          "y": 707,
+          "width": 566.42,
+          "height": 35
+        },
+        "time": 4.102,
+        "words": 6,
+        "seconds": 1.5,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 3.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.125,
+            "opacity": 0.61,
+            "heightPx": 35
+          },
+          {
+            "time": 4.25,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 4.375,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 4.5,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.125,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.25,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.375,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.5,
+            "opacity": 0.67,
+            "heightPx": 35
+          },
+          {
+            "time": 5.625,
+            "opacity": 0.44,
+            "heightPx": 35
+          },
+          {
+            "time": 5.75,
+            "opacity": 0.27,
+            "heightPx": 35
+          },
+          {
+            "time": 5.875,
+            "opacity": 0.25,
+            "heightPx": 35
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"03:02:15CRITbelt-motor timeout after 5000ms\" (7 words) is on screen 1.33 s (±0.01 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "03:02:15CRITbelt-motor timeout after 5000ms",
+        "selector": "#pager > div:nth-of-type(13)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 178.22,
+          "y": 757,
+          "width": 706.83,
+          "height": 35
+        },
+        "time": 4.273,
+        "words": 7,
+        "seconds": 1.328,
+        "floorSeconds": 1.95,
+        "measured": [
+          {
+            "time": 4,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.375,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 4.5,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 4.625,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 4.75,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.125,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.25,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.375,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.5,
+            "opacity": 0.67,
+            "heightPx": 35
+          },
+          {
+            "time": 5.625,
+            "opacity": 0.44,
+            "heightPx": 35
+          },
+          {
+            "time": 5.75,
+            "opacity": 0.27,
+            "heightPx": 35
+          },
+          {
+            "time": 5.875,
+            "opacity": 0.25,
+            "heightPx": 35
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"03:02:15CRITletters-api 503 upstream timeout\" (7 words) is on screen 1.16 s (±0.01 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "03:02:15CRITletters-api 503 upstream timeout",
+        "selector": "#pager > div:nth-of-type(14)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 174.97,
+          "y": 807,
+          "width": 722.42,
+          "height": 35
+        },
+        "time": 4.438,
+        "words": 7,
+        "seconds": 1.164,
+        "floorSeconds": 1.95,
+        "measured": [
+          {
+            "time": 4.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.5,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 4.625,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 4.75,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 4.875,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.125,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.25,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.375,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 5.5,
+            "opacity": 0.67,
+            "heightPx": 35
+          },
+          {
+            "time": 5.625,
+            "opacity": 0.44,
+            "heightPx": 35
+          },
+          {
+            "time": 5.75,
+            "opacity": 0.27,
+            "heightPx": 35
+          },
+          {
+            "time": 5.875,
+            "opacity": 0.25,
+            "heightPx": 35
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 33 text elements stay under it for 0.5 s or more, the smallest \"amtool alert query -o json/api/v2/alerts\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "amtool alert query -o json/api/v2/alerts",
+        "selector": "#r1 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 110,
+          "y": 475.38,
+          "width": 343.2,
+          "height": 59.8
+        },
+        "time": 41.125,
+        "times": [
+          2.25,
+          2.25,
+          2.5,
+          2.5,
+          2.625,
+          2.625,
+          2.75,
+          2.75,
+          3,
+          3,
+          3.125,
+          3.125,
+          3.375,
+          3.375,
+          3.5,
+          3.5,
+          3.625,
+          3.625,
+          3.875,
+          3.875,
+          4,
+          4,
+          4.125,
+          4.125,
+          4.375,
+          4.375,
+          4.5,
+          4.5,
+          25.125,
+          41.125,
+          41.75,
+          42.375,
+          56.25
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 10.75,
+        "elements": [
+          {
+            "selector": "#r1 > div:nth-of-type(2)",
+            "text": "amtool alert query -o json/api/v2/alerts",
+            "fontPx": 22,
+            "time": 41.125,
+            "seconds": 10.75
+          },
+          {
+            "selector": "#r2 > div:nth-of-type(2)",
+            "text": "JSON export",
+            "fontPx": 22,
+            "time": 41.75,
+            "seconds": 10.125
+          },
+          {
+            "selector": "#r3 > div:nth-of-type(2)",
+            "text": "plain text, one alert per line",
+            "fontPx": 22,
+            "time": 42.375,
+            "seconds": 9.5
+          },
+          {
+            "selector": "#pager > div:nth-of-type(1)",
+            "text": "03:02:11belt-motor timeout after 5000ms",
+            "fontPx": 26,
+            "time": 2.25,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#pager > div:nth-of-type(1) > b:nth-of-type(1)",
+            "text": "CRIT",
+            "fontPx": 26,
+            "time": 2.25,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#pager > div:nth-of-type(2)",
+            "text": "03:02:11gift-chute blocked, output rate 0/min",
+            "fontPx": 26,
+            "time": 2.5,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#pager > div:nth-of-type(2) > b:nth-of-type(1)",
+            "text": "CRIT",
+            "fontPx": 26,
+            "time": 2.5,
+            "seconds": 3.125
+          },
+          {
+            "selector": "#pager > div:nth-of-type(3)",
+            "text": "03:02:12wrap-station retry failed",
+            "fontPx": 26,
+            "time": 2.625,
+            "seconds": 3
+          },
+          {
+            "selector": "#pager > div:nth-of-type(3) > b:nth-of-type(1)",
+            "text": "CRIT",
+            "fontPx": 26,
+            "time": 2.625,
+            "seconds": 3
+          },
+          {
+            "selector": "#pager > div:nth-of-type(4)",
+            "text": "03:02:12sleigh-queue depth 4096",
+            "fontPx": 26,
+            "time": 2.75,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#pager > div:nth-of-type(4) > b:nth-of-type(1)",
+            "text": "CRIT",
+            "fontPx": 26,
+            "time": 2.75,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#pager > div:nth-of-type(5)",
+            "text": "03:02:12belt-motor stalled, torque 0",
+            "fontPx": 26,
+            "time": 3,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#pager > div:nth-of-type(5) > b:nth-of-type(1)",
+            "text": "CRIT",
+            "fontPx": 26,
+            "time": 3,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#pager > div:nth-of-type(6)",
+            "text": "03:02:13letters-api 503 upstream timeout",
+            "fontPx": 26,
+            "time": 3.125,
+            "seconds": 2.5
+          },
+          {
+            "selector": "#pager > div:nth-of-type(6) > b:nth-of-type(1)",
+            "text": "CRIT",
+            "fontPx": 26,
+            "time": 3.125,
+            "seconds": 2.5
+          },
+          {
+            "selector": "#pager > div:nth-of-type(7)",
+            "text": "03:02:13gift-chute blocked, output rate 0/min",
+            "fontPx": 26,
+            "time": 3.375,
+            "seconds": 2.25
+          },
+          {
+            "selector": "#pager > div:nth-of-type(7) > b:nth-of-type(1)",
+            "text": "CRIT",
+            "fontPx": 26,
+            "time": 3.375,
+            "seconds": 2.25
+          },
+          {
+            "selector": "#pager > div:nth-of-type(8)",
+            "text": "03:02:13belt-motor timeout after 5000ms",
+            "fontPx": 26,
+            "time": 3.5,
+            "seconds": 2.125
+          },
+          {
+            "selector": "#pager > div:nth-of-type(8) > b:nth-of-type(1)",
+            "text": "CRIT",
+            "fontPx": 26,
+            "time": 3.5,
+            "seconds": 2.125
+          },
+          {
+            "selector": "#pager > div:nth-of-type(9)",
+            "text": "03:02:14furnace temp 900C",
+            "fontPx": 26,
+            "time": 3.625,
+            "seconds": 2
+          },
+          {
+            "selector": "#pager > div:nth-of-type(9) > b:nth-of-type(1)",
+            "text": "CRIT",
+            "fontPx": 26,
+            "time": 3.625,
+            "seconds": 2
+          },
+          {
+            "selector": "#pager > div:nth-of-type(10)",
+            "text": "03:02:14wrap-station retry failed",
+            "fontPx": 26,
+            "time": 3.875,
+            "seconds": 1.75
+          },
+          {
+            "selector": "#pager > div:nth-of-type(10) > b:nth-of-type(1)",
+            "text": "CRIT",
+            "fontPx": 26,
+            "time": 3.875,
+            "seconds": 1.75
+          },
+          {
+            "selector": "#pager > div:nth-of-type(11)",
+            "text": "03:02:14sleigh-queue depth 4410",
+            "fontPx": 26,
+            "time": 4,
+            "seconds": 1.625
+          },
+          {
+            "selector": "#pager > div:nth-of-type(11) > b:nth-of-type(1)",
+            "text": "CRIT",
+            "fontPx": 26,
+            "time": 4,
+            "seconds": 1.625
+          },
+          {
+            "selector": "#pager > div:nth-of-type(12)",
+            "text": "03:02:14pipes pressure 8.5 bar",
+            "fontPx": 26,
+            "time": 4.125,
+            "seconds": 1.5
+          },
+          {
+            "selector": "#pager > div:nth-of-type(12) > b:nth-of-type(1)",
+            "text": "CRIT",
+            "fontPx": 26,
+            "time": 4.125,
+            "seconds": 1.5
+          },
+          {
+            "selector": "#pager > div:nth-of-type(13)",
+            "text": "03:02:15belt-motor timeout after 5000ms",
+            "fontPx": 26,
+            "time": 4.375,
+            "seconds": 1.25
+          },
+          {
+            "selector": "#pager > div:nth-of-type(13) > b:nth-of-type(1)",
+            "text": "CRIT",
+            "fontPx": 26,
+            "time": 4.375,
+            "seconds": 1.25
+          },
+          {
+            "selector": "#pager > div:nth-of-type(14)",
+            "text": "03:02:15letters-api 503 upstream timeout",
+            "fontPx": 26,
+            "time": 4.5,
+            "seconds": 1.125
+          },
+          {
+            "selector": "#pager > div:nth-of-type(14) > b:nth-of-type(1)",
+            "text": "CRIT",
+            "fontPx": 26,
+            "time": 4.5,
+            "seconds": 1.125
+          },
+          {
+            "selector": "#s4b",
+            "text": "root cause · impact · fix · what failed first",
+            "fontPx": 26,
+            "time": 25.125,
+            "seconds": 6.75
+          },
+          {
+            "selector": "#s7b > div:nth-of-type(4)",
+            "text": "Built with Grok Build",
+            "fontPx": 26,
+            "time": 56.25,
+            "seconds": 4.75
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 488
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
