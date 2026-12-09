@@ -9,7 +9,7 @@ Before you start: open https://console.bassam.cz and https://console.bassam.cz/l
 | 3 | Press `C`. Step back, let it play for 3 seconds. | "And then... the gift chute jams." (pause) "Elves running. Pipes at nine bar. Furnace on fire. Santa is not having a good night." |
 | 4 | Point at the log filling, then the header line. | "Fifty alerts in three seconds. On a normal night, that's fifty buzzes on your phone. Watch the top: detected, grouped, root cause." |
 | 5 | Point at the incident card. | "Fifty alerts turn into one incident. Root cause, who it hurts, what to do, and belt-motor failed first, so that's where I look. Forty-nine duplicates I never have to read." |
-| 6 | Point at the whole screen. | "Small detail: this is the same theme as my own invoicing app, S8VR. Same glass, same calm." |
+| 6 | Point at the rack. | "Small detail: the screens are a real 1980s control room. Underneath it is the same layout as my invoicing app, S8VR." |
 | 7 | Talk, no clicks. | "Why build this? On-call is too much glued and too many alerts. You don't need fifty pings, you need one: the unique thing that's actually broken." |
 | 8 | Press `F`. | "So I fix it." (beat) "Every step goes green, the elves calm down, and there's my time to calm." |
 | 9 | Switch to the links tab. | "I'm Bassam, a data analyst in Prague, open to data roles and freelance work. Left code is me, my work and S8VR. Right code, try the control room on your phone right now. Press C. Make Santa sweat." |
