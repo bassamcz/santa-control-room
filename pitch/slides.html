@@ -4,52 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Santa's Control Room</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>
-  :root { --bg:#09090B; --line:#27272A; --text:#FAFAFA; --muted:#A1A1AA; --ok:#22C55E; --crit:#EF4444; }
+  :root { --bg:#0b1020; --line:#3a3328; --text:#fbf6ec; --muted:#b9b2a4; --gold:#f5c26b; --red:#e5484d; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { height:100%; background:var(--bg); color:var(--text); font-family:Inter, system-ui, sans-serif; overflow:hidden; }
-  .slide { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:6vh 7vw; }
-  .slide.on { display:flex; }
-  h1 { font-size:7vw; font-weight:900; letter-spacing:-0.04em; line-height:1; }
-  h2 { font-size:4.4vw; font-weight:900; letter-spacing:-0.035em; line-height:1.05; margin-bottom:3vh; }
-  p { font-size:2.2vw; color:var(--muted); line-height:1.35; margin-top:2vh; }
+  html, body { height:100%; color:var(--text); font-family:Inter, system-ui, sans-serif; overflow:hidden;
+    background: radial-gradient(1400px 800px at 50% 0%, rgba(245,170,80,.16), transparent 70%), radial-gradient(900px 600px at 50% 110%, rgba(70,90,160,.25), transparent 70%), var(--bg); }
+  .slide { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; padding:5vh 6vw; text-align:center; }
+  .slide.on { display:flex; animation: in .5s ease-out; }
+  @keyframes in { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform:none; } }
+  h1, h2 { font-family:"Playfair Display", Georgia, serif; font-weight:800; font-variant-numeric: lining-nums; letter-spacing:-0.01em; line-height:1.05; }
+  h1 { font-size:6.4vw; }
+  h2 { font-size:3.8vw; margin-bottom:3.5vh; }
+  p { font-size:2vw; color:var(--muted); margin-top:3vh; }
+  .red { color:var(--red); } .gold { color:var(--gold); }
   .mono { font-family:"JetBrains Mono", Menlo, monospace; }
-  .red { color:var(--crit); } .green { color:var(--ok); }
-  img { width:100%; max-height:62vh; object-fit:contain; object-position:left; border:1px solid var(--line); border-radius:12px; }
-  ul { list-style:none; font-size:2.4vw; line-height:1.4; }
-  li { margin-bottom:2.4vh; }
-  li code { display:block; font-family:"JetBrains Mono", Menlo, monospace; font-size:1.7vw; color:var(--ok); }
-  .n { position:fixed; right:2vw; bottom:2vh; font-size:1.2vw; color:var(--muted); font-family:"JetBrains Mono", Menlo, monospace; }
+  img { max-width:78vw; max-height:64vh; border:1px solid var(--line); border-radius:14px; box-shadow:0 40px 120px rgba(0,0,0,.6), 0 0 60px rgba(245,170,80,.08); }
+  .n { position:fixed; right:2vw; bottom:2vh; font-size:1.1vw; color:var(--muted); font-family:"JetBrains Mono", Menlo, monospace; z-index:2; }
+  #snow { position:fixed; inset:0; pointer-events:none; z-index:1; }
+  #snow i { position:absolute; top:-10px; border-radius:50%; background:#fff; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate(var(--dx), 110vh); } }
+  @media (prefers-reduced-motion: reduce) { #snow { display:none; } .slide.on { animation:none; } }
 </style>
 </head>
 <body>
+<div id="snow"></div>
 <section class="slide on">
   <h1>Your pager fires <span class="red">50 times</span><br>for one broken thing.</h1>
-  <p>The first minutes of an outage go to reading noise instead of fixing it.</p>
+  <p>Which one broke first?</p>
 </section>
 <section class="slide">
-  <h2><span class="red">50 alerts</span> in. <span class="green">1 incident</span> out.</h2>
-  <img src="incident.jpg" alt="Incident card with root cause, impact, fix and where the 50 alerts came from">
-  <p>Root cause, impact, fix, and which service failed first.</p>
+  <h2>Santa's workshop. <span class="gold">All calm.</span></h2>
+  <img src="img/cams-calm.jpg" alt="Four live cams of Santa's workshop, all calm">
 </section>
 <section class="slide">
-  <h2>Break it live.</h2>
-  <img src="storm.jpg" alt="Alert storm: every cam red, alerts streaming in">
-  <p>Press <span class="mono">C</span>: chaos monkey jams the gift chute. Press <span class="mono">F</span>: back to calm, with time to calm.</p>
+  <h2>When an alert <span class="red">fires</span></h2>
+  <img src="img/cams-panic.jpg" alt="The same four cams in panic during the alert storm">
 </section>
 <section class="slide">
-  <h2>Paste your real alerts.</h2>
-  <ul>
-    <li>Prometheus Alertmanager<code>amtool alert query -o json, /api/v2/alerts</code></li>
-    <li>PagerDuty<code>JSON export</code></li>
-    <li>Datadog, Grafana, any log<code>plain text, one alert per line</code></li>
-  </ul>
-  <p>No install. No account. Alerts never leave the page.</p>
+  <h2><span class="red">50 alerts</span> in. <span class="gold">1 incident</span> out.</h2>
+  <img src="img/card.png" alt="Incident card: root cause, impact, fix, and which service failed first">
 </section>
 <section class="slide">
-  <h1>Try it.</h1>
-  <p class="mono green" style="font-size:4vw;margin-top:4vh">console.bassam.cz</p>
-  <p>Built with Grok Build. Bassam, data analyst, Prague.</p>
+  <h1>Santa's Control Room</h1>
+  <p class="mono gold" style="font-size:3.4vw;margin-top:5vh">console.bassam.cz</p>
 </section>
 <div class="n" id="n"></div>
 <script>
@@ -58,6 +56,8 @@
   addEventListener('keydown', e => { if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) show(i + 1); if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1); });
   addEventListener('click', () => show(i + 1));
   show(0);
+  const snow = document.getElementById('snow');
+  for (let k = 0; k < 60; k++) { const f = document.createElement('i'); const z = 2 + Math.random() * 3; f.style.cssText = `left:${Math.random() * 100}vw;width:${z}px;height:${z}px;opacity:${.25 + Math.random() * .4};--dx:${(Math.random() - .5) * 120}px;animation-duration:${9 + Math.random() * 9}s;animation-delay:-${Math.random() * 18}s`; snow.appendChild(f); }
 </script>
 </body>
 </html>
