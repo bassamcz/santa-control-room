@@ -71,7 +71,7 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;padding:24px;mi
 .c-txt.open{fill:var(--crit)}.c-txt.fixed{fill:var(--ok)}
 .c-axis{stroke:var(--muted);stroke-opacity:.5;stroke-width:1}
 .c-line{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
-.c-area{fill:var(--accent);fill-opacity:.08}
+.c-area{fill:var(--accent);fill-opacity:.04}
 .c-bar{fill:var(--crit);fill-opacity:.85}
 .c-mark{stroke-width:1;stroke-dasharray:3 3}
 .c-mark.open{stroke:var(--crit)}.c-mark.fixed{stroke:var(--ok)}
@@ -171,6 +171,13 @@ textarea{height:240px;resize:vertical}
 input{height:32px;margin-bottom:12px}
 .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .hidden{display:none!important}
+
+/* snow: caps on cards and buttons, flakes on a canvas above everything (pointer-events off) */
+.kpi,button{position:relative}
+.kpi::before,.panel::before,button::before{content:"";position:absolute;left:10px;right:10px;top:-4px;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'%3E%3Cpath d='M0 4 Q5 0 10 3 T20 3 Q26 -1 32 3 T44 3 Q50 0 55 3 T60 4 V5 Q55 9 48 6 Q42 10 36 6 Q30 9 24 6 Q17 10 11 6 Q5 9 0 6Z' fill='%23eef4ff' fill-opacity='.92'/%3E%3C/svg%3E") repeat-x left top/60px 9px;pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1px rgb(0 0 0/.25))}
+.panel::before{top:0;left:14px;right:14px;height:7px;background-size:60px 7px;opacity:.85}
+button::before{left:6px;right:6px;top:-3px;height:6px;background-size:40px 6px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -186,7 +193,7 @@ input{height:32px;margin-bottom:12px}
   </header>
   <main>
     <section class="cams">
-      <div class="cam"><video class="calm" id="vCalm" src="assets/belt-calm.mp4?v=7" poster="assets/belt-calm.png?v=7" autoplay loop muted playsinline></video><video class="panic" id="vPanic" src="assets/belt-panic.mp4?v=7" poster="assets/belt-panic.png?v=7" muted playsinline preload="auto"></video><span class="camtag" id="tag0">belt-motor ok</span></div>
+      <div class="cam"><video class="calm" id="vCalm" src="assets/belt-calm.mp4?v=8" poster="assets/belt-calm.png?v=8" autoplay loop muted playsinline></video><video class="panic" id="vPanic" src="assets/belt-panic.mp4?v=8" poster="assets/belt-panic.png?v=8" muted playsinline preload="auto"></video><span class="camtag" id="tag0">belt-motor ok</span></div>
       <div class="cam"><img class="calm" src="assets/pipes-calm.png" alt="Pipes cam, calm"><img class="panic" src="assets/pipes-panic.png" alt="Pipes cam, incident"><span class="camtag" id="tag1">pressure 3.2 bar</span></div>
       <div class="cam"><img class="calm" src="assets/furnace-calm.png" alt="Furnace cam, calm"><img class="panic" src="assets/furnace-panic.png" alt="Furnace cam, incident"><span class="camtag" id="tag2">furnace 640C</span></div>
       <div class="cam"><img class="calm" src="assets/office-calm.png" alt="Office cam, calm"><img class="panic" src="assets/office-panic.png" alt="Office cam, incident"><span class="camtag" id="tag3">letters-api 200</span></div>
@@ -284,11 +291,15 @@ const N = 600, GIFTS_CALM = 1240, NS = 'http://www.w3.org/2000/svg';
 let gCur = GIFTS_CALM, tick = 0, pend = 0, incTick = null, resTick = null, resetTick = 0;
 const hist = [];              // {t: tick, g: gifts/h, a: alerts this second, o: incident open 0/1}
 const svcHist = new Map();    // service row -> last 30 statuses
-for (let i = 0; i < N; i++) hist.push({ t: ++tick, g: GIFTS_CALM + (Math.random() - 0.5) * 10, a: 0, o: 0 });
+const calmG = t => GIFTS_CALM + 45 * Math.sin(t / 50) + 18 * Math.sin(t / 7.3) + (Math.random() - 0.5) * 14;
+for (let i = 0; i < N; i++) hist.push({ t: ++tick, g: calmG(tick), a: 0, o: 0 });
 
 function spark(id, vals, max) {
   const n = vals.length, w = 120, h = 36;
-  const d = vals.map((v, i) => `${i ? 'L' : 'M'}${(i / (n - 1) * w).toFixed(1)} ${(h - 2 - Math.min(v / max, 1) * (h - 4)).toFixed(1)}`).join('');
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (max > 1) { if (hi - lo < hi * 0.15) { const m = (hi + lo) / 2, r = Math.max(hi * 0.075, 1); lo = m - r; hi = m + r; } } else { lo = 0; hi = max; }
+  if (hi === lo) hi = lo + 1;
+  const d = vals.map((v, i) => `${i ? 'L' : 'M'}${(i / (n - 1) * w).toFixed(1)} ${(h - 2 - (v - lo) / (hi - lo) * (h - 4)).toFixed(1)}`).join('');
   const el = $(id);
   el.querySelector('.line').setAttribute('d', d);
   el.querySelector('.area').setAttribute('d', d + `L${w} ${h}L0 ${h}Z`);
@@ -304,7 +315,8 @@ function draw() {
   const x0 = L, x1 = W - R, yb = H - B, barH = (yb - T) * 0.3;
   const lineTop = T + 2, lineBot = yb - barH - 6;
   const X = k => x0 + k / (N - 1) * (x1 - x0);
-  const Y = g => lineBot - Math.min(g / 60 / 24, 1) * (lineBot - lineTop);   // gifts per min, 0 to 24
+  const gs = hist.map(e => e.g), gHi = Math.max(...gs) * 1.04 || 1, gLo = Math.min(...gs) * 0.9;
+  const Y = g => lineBot - Math.min(Math.max((g - gLo) / (gHi - gLo), 0), 1) * (lineBot - lineTop);
   const off = N - hist.length;
   const pts = hist.map((e, i) => [X(off + i), Y(e.g)]);
   const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('');
@@ -340,7 +352,7 @@ function draw() {
 function sample() {
   tick++;
   const inc = state !== 'calm';
-  gCur += ((inc ? 0 : GIFTS_CALM + (Math.random() - 0.5) * 10) - gCur) * (inc ? 0.6 : 0.25);
+  gCur += ((inc ? 0 : calmG(tick)) - gCur) * (inc ? 0.6 : 0.25);
   hist.push({ t: tick, g: Math.max(0, gCur), a: pend, o: inc ? 1 : 0 });
   pend = 0;
   if (hist.length > N) hist.shift();
@@ -359,7 +371,9 @@ function sample() {
   $('kGifts').textContent = Math.round(cur.g).toLocaleString('en-US');
   $('kAlerts').textContent = av[av.length - 1];
   $('kInc').textContent = inc ? 1 : 0;
-  $('dGifts').textContent = inc ? '-100% vs 1h' : '+0.4% vs 1h';
+  const prev = hist[hist.length - 61] ? hist[hist.length - 61].g : cur.g;
+  const pct = prev ? (cur.g - prev) / prev * 100 : 0;
+  $('dGifts').textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}% vs 1 min`;
   const d = av[av.length - 1] - (av[av.length - 11] || 0);
   $('dAlerts').textContent = av[av.length - 1] === 0 && d === 0 ? 'steady' : `${d >= 0 ? '+' : '-'}${Math.abs(d)} vs 10 s ago`;
   $('dInc').textContent = inc ? 'since ' + fmtTime(new Date(incidentStart)) : 'none open';
@@ -422,9 +436,9 @@ function startIncident() {
   state = 'storm'; incidentStart = Date.now(); incTick = tick; resTick = null;
   resetSvc();
   app.classList.add('incident-on');
-  const vp = $('vPanic'); vp.loop = false; vp.src = 'assets/belt-panic.mp4?v=7'; vp.play().catch(() => {});
+  const vp = $('vPanic'); vp.loop = false; vp.src = 'assets/belt-panic.mp4?v=8'; vp.play().catch(() => {});
   // After the jam plays once, keep looping the panic while the incident is open.
-  vp.onended = () => { if (!app.classList.contains('incident-on')) return; vp.src = 'assets/belt-panic-loop.mp4?v=7'; vp.loop = true; vp.play().catch(() => {}); };
+  vp.onended = () => { if (!app.classList.contains('incident-on')) return; vp.src = 'assets/belt-panic-loop.mp4?v=8'; vp.loop = true; vp.play().catch(() => {}); };
   $('statusText').textContent = 'Incident in progress';
   $('chaosBtn').classList.add('hidden'); $('fixBtn').classList.remove('hidden');
   $('kGifts').classList.add('bad');
@@ -608,6 +622,27 @@ document.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (k === 'c') chaos(); else if (k === 'f') resolve(); else if (k === 'p') { e.preventDefault(); $('pasteDlg').showModal(); }
 });
+
+// light snowfall over the whole dashboard
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'); c.id = 'snow'; document.body.append(c);
+  const x = c.getContext('2d'); let W, H; const fl = [];
+  const size = () => { W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio; };
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < 90; i++) fl.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.8, v: 0.25 + Math.random() * 0.6, p: Math.random() * 6.28 });
+  (function f() {
+    x.clearRect(0, 0, W, H);
+    const d = devicePixelRatio;
+    for (const s of fl) {
+      s.y += s.v / innerHeight; s.p += 0.01;
+      if (s.y > 1.02) { s.y = -0.02; s.x = Math.random(); }
+      x.globalAlpha = 0.25 + s.r / 4;
+      x.beginPath(); x.arc((s.x * innerWidth + Math.sin(s.p) * 12) * d, s.y * innerHeight * d, s.r * d, 0, 6.28); x.fillStyle = '#eef4ff'; x.fill();
+    }
+    requestAnimationFrame(f);
+  })();
+})();
 </script>
 </body>
 </html>
