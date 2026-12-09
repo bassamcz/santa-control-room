@@ -1,11 +1,11 @@
 # STATE: Santa's Control Room
 
-## Now (2026-12-09, 16:55)
+## Now (2026-12-09, 17:00)
 - Live at https://console.bassam.cz (Cloudflare Workers static assets), closing QR page at https://console.bassam.cz/links. Repo github.com/bassamcz/santa-control-room (public), branch `main`.
 - Built for the Grok Build Prague hackathon, pitch 2026-12-09 17:00.
 - Look: the dashboard lives inside a decorated 1980s control-room rack photo (`assets/rack-wide.jpg`, 16:9, made in Google Flow with Nano Banana). Cams on 4 monitors, Gifts/h and Alerts/min on 2 monitors, throughput on the wide scope, event log on the tall CRT, 6 services on the strips and small screens. Live VU needles drawn over the blank meter faces. VT323 pixel font on all screens.
 - Controls are keys only: `C` alert storm, `F` resolve, `Esc` or the X closes the incident card, `P` paste alerts. No buttons, clock or status line on screen.
-- GitHub README opens with `docs/demo.gif` (16 s recording of the live site: calm, storm, card, resolve) and describes the rack, the 6 services and the keys. Links page has 3 QR codes: bassam.cz, console.bassam.cz, the GitHub repo.
+- GitHub README opens with `docs/demo.gif` (16 s recording of the live site: calm, storm, card, resolve) and describes the rack, the 6 services and the keys. It says it was built at the Grok Build hackathon in Prague, and that it is a working demo: Santa is only the theme, connect your own data and swap the videos and visuals. Links page has 3 QR codes: bassam.cz, console.bassam.cz, the GitHub repo.
 - Pitch script: `pitch/DEMO.md` (on-call story, then dashboard, then alarm, then QR page). Offline fallback: `pitch/slides.html` and `pitch/links.html`.
 
 ## In progress
