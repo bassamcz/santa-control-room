@@ -47,7 +47,6 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;padding:24px;mi
 .ops{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:24px;min-height:0}
 /* left column: KPI strip, throughput chart, event feed. Calm gives the chart the room, the incident gives it to the card. */
 .feed-col{display:grid;grid-template-rows:auto minmax(0,1.3fr) minmax(0,1fr);gap:24px;min-height:0}
-.incident-on .feed-col,.feed-col:has(.card.show){grid-template-rows:auto 60px minmax(0,1fr);gap:16px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .kpi{min-width:0;padding:16px 18px;border:1px solid rgb(255 255 255/.09);border-radius:16px;background:rgb(255 255 255/.035);box-shadow:inset 0 1px 0 rgb(255 255 255/.05)}
 .kpi-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
@@ -133,7 +132,6 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;padding:24px;mi
   .kpi-body{margin-top:0}
   .kpi output{font:700 24px/30px Inter}
   .spark{height:30px}
-  .incident-on .feed-col,.feed-col:has(.card.show){grid-template-rows:auto 56px minmax(0,1fr)}
   .feed-col .panel-head{padding:12px 20px}
   .card{padding:12px 20px}
   .card>h2{font:600 16px/24px Inter;margin:2px 0 0}
@@ -186,7 +184,6 @@ button::before{height:4px;border-radius:8px 8px 0 0}
 .svc-list .svc:nth-child(2){border-top:0}
 .svc-list .svc:nth-child(even){border-left:1px solid rgb(255 255 255/.06)}
 .feed-col{grid-template-rows:auto minmax(0,1fr) auto}
-.incident-on .feed-col,.feed-col:has(.card.show){grid-template-rows:auto 60px minmax(0,1fr)}
 .svc-list .svc{grid-template-columns:104px minmax(0,1fr);padding:7px 16px}
 .svc-list .svc .owner{display:none}
 .card{grid-template-columns:minmax(0,1fr)}
@@ -243,12 +240,11 @@ button::before{height:4px;border-radius:8px 8px 0 0}
           <div class="chart-body"><svg id="chart" role="img" aria-label="Gifts per minute and alerts per 10 seconds, last 10 minutes"></svg></div>
         </section>
         <section class="panel services">
-          <div class="panel-head"><span>Services</span><span>7 monitored</span></div>
+          <div class="panel-head"><span>Services</span><span>6 monitored</span></div>
           <div class="svc-list">
             <div class="svc" data-s="crit"><span class="dot"></span><span class="name">belt-motor</span><span><span class="m-calm">rpm 1180, nominal</span><span class="m-inc">stalled, torque 95%</span></span><span class="owner">ops-belt</span></div>
             <div class="svc" data-s="crit"><span class="dot"></span><span class="name">gift-chute</span><span><span class="m-calm">3,140 gifts/h</span><span class="m-inc">blocked</span></span><span class="owner">ops-belt</span></div>
             <div class="svc" data-s="warn"><span class="dot"></span><span class="name">wrap-station</span><span><span class="m-calm">batch 4410 wrapped</span><span class="m-inc">retry 3/3 failed</span></span><span class="owner">ops-wrap</span></div>
-            <div class="svc" data-s="warn"><span class="dot"></span><span class="name">sleigh-queue</span><span><span class="m-calm">depth 112</span><span class="m-inc">depth 4,812</span></span><span class="owner">logistics</span></div>
             <div class="svc" data-s="warn"><span class="dot"></span><span class="name">pipes</span><span><span class="m-calm">3.2 bar</span><span class="m-inc">9.1 bar</span></span><span class="owner">facilities</span></div>
             <div class="svc" data-s="warn"><span class="dot"></span><span class="name">furnace</span><span><span class="m-calm">640C, stable</span><span class="m-inc">912C</span></span><span class="owner">facilities</span></div>
             <div class="svc" data-s="crit"><span class="dot"></span><span class="name">letters-api</span><span><span class="m-calm">200, 41 ms</span><span class="m-inc">503 upstream timeout</span></span><span class="owner">platform-api</span></div>
@@ -315,7 +311,7 @@ function stepLive() {
 }
 const calmLines = [
   ['belt-motor', () => `rpm ${live.rpm}, nominal`], ['wrap-station', () => `batch ${live.batch} wrapped`], ['pipes', () => `pressure ${live.bar} bar`],
-  ['furnace', () => `temp ${live.temp}C, stable`], ['letters-api', () => `GET /letters 200 ${live.ms}ms`], ['sleigh-queue', () => `depth ${live.depth}`]
+  ['furnace', () => `temp ${live.temp}C, stable`], ['letters-api', () => `GET /letters 200 ${live.ms}ms`]
 ];
 let calmI = 0;
 // prefill the last ~40 s of history so the panel never starts empty
@@ -426,7 +422,7 @@ function sample() {
   $('dInc').textContent = inc ? 'since ' + fmtTime(new Date(incidentStart)) : 'none open';
   if (!inc) {
     stepLive();
-    const calmTxt = [`rpm ${live.rpm}, nominal`, `${live.gph.toLocaleString('en-US')} gifts/h`, `batch ${live.batch} wrapped`, `depth ${live.depth}`, `${live.bar} bar`, `${live.temp}C, stable`, `200, ${live.ms} ms`];
+    const calmTxt = [`rpm ${live.rpm}, nominal`, `${live.gph.toLocaleString('en-US')} gifts/h`, `batch ${live.batch} wrapped`, `${live.bar} bar`, `${live.temp}C, stable`, `200, ${live.ms} ms`];
     document.querySelectorAll('.svc .m-calm').forEach((el, i) => el.textContent = calmTxt[i]);
     $('tag1').textContent = `pressure ${live.bar} bar`; $('tag2').textContent = `furnace ${live.temp}C`;
   }
@@ -451,7 +447,6 @@ const stormTemplates = [
   ['belt-motor', 'crit', () => `belt-motor stalled, torque ${90 + rnd(9)}%`],
   ['gift-chute', 'crit', () => `chute blocked, input rate ${300 + rnd(200)}/min`],
   ['wrap-station', 'warn', () => `wrap-station retry 3/3 failed`],
-  ['sleigh-queue', 'warn', () => `queue depth ${4000 + rnd(900)} > 1000`],
   ['pipes', 'warn', () => `pipe-pressure ${(8.5 + Math.random()).toFixed(1)} bar`],
   ['furnace', 'warn', () => `furnace temp ${880 + rnd(60)}C`],
   ['letters-api', 'crit', () => `letters-api 503 upstream timeout`],
@@ -554,8 +549,8 @@ function localTriage(list, fake) {
   if (fake) return {
     title: 'Gift chute jammed, belt motor stalled',
     root_cause: 'Coal entering the gift chute blocked it. The belt motor stalled under load and timed out.',
-    impact: 'Gift output at 0 per hour. Wrapping, the sleigh queue and letters-api are failing downstream.',
-    fix: 'Clear the chute, reset the belt-motor breaker, then drain the sleigh queue.',
+    impact: 'Gift output at 0 per hour. Wrapping and letters-api are failing downstream.',
+    fix: 'Clear the chute, then reset the belt-motor breaker.',
     duplicate_count: list.length - 1, unique: groups.size, source: 'grouped locally', oncall: oncallOf(list)
   };
   return {
