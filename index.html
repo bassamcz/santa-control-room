@@ -45,34 +45,63 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;padding:24px;mi
 .incident-on .camtag{color:var(--crit)}
 
 .ops{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:24px;min-height:0}
-.feed-col{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;min-height:0}
+/* left column: KPI strip, throughput chart, event feed. Calm gives the chart the room, the incident gives it to the card. */
+.feed-col{display:grid;grid-template-rows:auto minmax(0,1.3fr) minmax(0,1fr);gap:24px;min-height:0}
+.incident-on .feed-col,.feed-col:has(.card.show){grid-template-rows:auto 60px minmax(0,1fr);gap:16px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.kpi{padding:20px;border:1px solid rgb(255 255 255/.09);border-radius:16px;background:rgb(255 255 255/.035);box-shadow:inset 0 1px 0 rgb(255 255 255/.05)}
-.kpi label{display:block;color:var(--muted);font-size:13px;font-weight:500;line-height:20px}
-.kpi output{display:block;font:700 28px/36px Inter;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:4px;transition:color .3s var(--ease)}
+.kpi{min-width:0;padding:16px 18px;border:1px solid rgb(255 255 255/.09);border-radius:16px;background:rgb(255 255 255/.035);box-shadow:inset 0 1px 0 rgb(255 255 255/.05)}
+.kpi-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.kpi label{color:var(--muted);font-size:13px;font-weight:500;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.delta{color:var(--muted);font:400 11px/16px "JetBrains Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.kpi-body{display:flex;align-items:flex-end;gap:14px;margin-top:4px}
+.kpi output{flex:none;font:700 28px/36px Inter;font-variant-numeric:tabular-nums;letter-spacing:-.02em;transition:color .3s var(--ease)}
 .kpi output.bad{color:var(--crit)}
+.spark{flex:1 1 0;min-width:0;height:40px;color:var(--accent);overflow:visible}
+.spark .area{fill:currentColor;fill-opacity:.08}
+.spark .line{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.kpi.alerts .spark{color:var(--muted)}
+.incident-on .kpi .spark{color:var(--crit)}
+
+/* throughput chart: inline SVG, title and legend drawn inside it */
+.chart{min-height:0}
+.chart-body{position:relative;flex:1;min-height:0;margin:10px 16px 8px}
+.chart-body svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
+.c-title{font:600 12px Inter,sans-serif;fill:var(--text)}
+.c-txt{font:400 10px "JetBrains Mono",monospace;fill:var(--muted)}
+.c-txt.open{fill:var(--crit)}.c-txt.fixed{fill:var(--ok)}
+.c-axis{stroke:var(--muted);stroke-opacity:.5;stroke-width:1}
+.c-line{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round}
+.c-area{fill:var(--accent);fill-opacity:.08}
+.c-bar{fill:var(--crit);fill-opacity:.85}
+.c-mark{stroke-width:1;stroke-dasharray:3 3}
+.c-mark.open{stroke:var(--crit)}.c-mark.fixed{stroke:var(--ok)}
+.c-sw-line{fill:var(--accent)}.c-sw-bar{fill:var(--crit)}
+
+/* event feed: the log and the incident card share one box under the panel head */
+.feed-body{position:relative;flex:1;min-height:0}
+.incident-on .feed,.feed:has(.card.show:not(.resolved)){border-color:rgb(239 68 68/.45)}
 
 .panel{border:1px solid rgb(255 255 255/.09);border-radius:16px;overflow:hidden;background:rgb(255 255 255/.035);box-shadow:inset 0 1px 0 rgb(255 255 255/.05);display:flex;flex-direction:column;min-height:0;position:relative}
 .panel-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgb(255 255 255/.08);color:var(--muted);font-size:13px}
 .panel-head #panelTitle{color:var(--text);font-weight:600}
 
 /* event feed: calm log, storm rows, and the incident card that replaces the log */
-.log{flex:1;min-height:0;overflow:hidden;padding:8px 0;font:400 12px/18px "JetBrains Mono",monospace;display:flex;flex-direction:column;justify-content:flex-start}
+.log{position:absolute;inset:0;overflow:hidden;padding:8px 0;font:400 12px/18px "JetBrains Mono",monospace;display:flex;flex-direction:column;justify-content:flex-start}
 .row{display:grid;grid-template-columns:64px 104px 40px minmax(0,1fr);gap:8px;padding:1px 16px;white-space:nowrap;color:var(--muted)}
 .row span:last-child{overflow:hidden;text-overflow:ellipsis}
 .row.crit{color:var(--text)}.row.crit .sev{color:var(--crit)}
 .row.warn .sev{color:var(--warn)}.row.ok .sev{color:var(--ok)}
 .row.new{animation:in .15s var(--ease)}
 @keyframes in{from{opacity:0;transform:translateY(-4px)}}
-.card{position:absolute;left:0;right:0;top:53px;bottom:0;overflow:auto;background:#111113;padding:20px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:24px;align-content:start;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.card{position:absolute;inset:0;overflow:auto;background:#111113;padding:20px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:24px;align-content:start;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .card.show{opacity:1;transform:none;pointer-events:auto}
 .panel:has(.card.show) .log{opacity:0;transition:opacity .3s var(--ease) .3s}
 .card>.meta{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;line-height:16px}
 .badge{font:600 12px/16px Inter;padding:2px 10px;border-radius:999px;border:0;background:rgba(239,68,68,.15);color:var(--crit)}
 .card.resolved .badge{background:rgba(34,197,94,.15);color:var(--ok)}
-.card>h2{grid-column:1/-1;grid-row:2;font:600 18px/28px Inter;margin:10px 0 8px;letter-spacing:-.01em}
+.card>h2{grid-column:1/-1;grid-row:2;font:600 18px/28px Inter;margin:8px 0 6px;letter-spacing:-.01em}
 .card .secs{grid-column:1;grid-row:3;min-width:0}
-.card .sec{padding:10px 0;border-top:1px solid rgb(255 255 255/.08)}
+.card .sec{padding:8px 0;border-top:1px solid rgb(255 255 255/.08)}
 .card .sec b{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:16px;margin-bottom:2px}
 .card .sec p{line-height:20px}
 .card .side{grid-column:2;grid-row:3;min-width:0;display:flex;flex-direction:column}
@@ -98,13 +127,17 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;padding:24px;mi
 @media (max-height:880px){
   .app{grid-template-rows:48px minmax(0,1fr)}
   header{gap:10px}
-  .kpi{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-  .kpi label{margin:0}
-  .kpi output{margin-top:0}
+  main{padding:16px;gap:16px}
+  .feed-col,.kpis{gap:16px}
+  .kpi{padding:10px 16px}
+  .kpi-body{margin-top:0}
+  .kpi output{font:700 24px/30px Inter}
+  .spark{height:30px}
+  .incident-on .feed-col,.feed-col:has(.card.show){grid-template-rows:auto 56px minmax(0,1fr)}
   .feed-col .panel-head{padding:12px 20px}
-  .card{padding:14px 20px}
+  .card{padding:12px 20px}
   .card>h2{font:600 16px/24px Inter;margin:2px 0 0}
-  .card .sec{padding:4px 0}
+  .card .sec{padding:3px 0}
   .card .sec b{margin-bottom:0}
   .card .sec p{line-height:18px}
   .card .foot{padding-top:8px}
@@ -113,7 +146,7 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;padding:24px;mi
   .groups>b{margin-bottom:6px}
   .g{line-height:16px}
 }
-.svc{display:grid;grid-template-columns:8px 112px minmax(0,1fr) 104px;align-items:center;gap:12px;padding:0 20px;border-top:1px solid rgb(255 255 255/.06);font:400 12px/16px "JetBrains Mono",monospace;color:var(--muted)}
+.svc{display:grid;grid-template-columns:8px 112px minmax(0,1fr) 104px;align-items:center;gap:6px 12px;padding:8px 20px;border-top:1px solid rgb(255 255 255/.06);font:400 12px/16px "JetBrains Mono",monospace;color:var(--muted)}
 .svc:first-child{border-top:0}
 .svc .name{color:var(--text)}
 .svc .owner{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -124,6 +157,10 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;padding:24px;mi
 .svc.hit[data-s=crit] .dot{background:var(--crit)}
 .svc.hit[data-s=warn] .dot{background:var(--warn)}
 .svc.hit[data-s=crit] .m-inc{color:var(--crit)}
+/* per-service uptime strip: last 30 seconds, one square per second */
+.hist{grid-column:1/-1;display:flex;gap:2px;height:5px}
+.hist i{flex:1 1 0;min-width:0;border-radius:1px;background:var(--ok)}
+.hist i.s-warn{background:var(--warn)}.hist i.s-crit{background:var(--crit)}
 
 dialog{margin:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:24px;width:560px}
 dialog::backdrop{background:rgba(0,0,0,.6)}
@@ -149,7 +186,7 @@ input{height:32px;margin-bottom:12px}
   </header>
   <main>
     <section class="cams">
-      <div class="cam"><video class="calm" id="vCalm" src="assets/belt-calm.mp4" poster="assets/belt-calm.png" autoplay loop muted playsinline></video><video class="panic" id="vPanic" src="assets/belt-panic.mp4" poster="assets/belt-panic.png" muted playsinline preload="auto"></video><span class="camtag" id="tag0">belt-motor ok</span></div>
+      <div class="cam"><video class="calm" id="vCalm" src="assets/belt-calm.mp4?v=7" poster="assets/belt-calm.png?v=7" autoplay loop muted playsinline></video><video class="panic" id="vPanic" src="assets/belt-panic.mp4?v=7" poster="assets/belt-panic.png?v=7" muted playsinline preload="auto"></video><span class="camtag" id="tag0">belt-motor ok</span></div>
       <div class="cam"><img class="calm" src="assets/pipes-calm.png" alt="Pipes cam, calm"><img class="panic" src="assets/pipes-panic.png" alt="Pipes cam, incident"><span class="camtag" id="tag1">pressure 3.2 bar</span></div>
       <div class="cam"><img class="calm" src="assets/furnace-calm.png" alt="Furnace cam, calm"><img class="panic" src="assets/furnace-panic.png" alt="Furnace cam, incident"><span class="camtag" id="tag2">furnace 640C</span></div>
       <div class="cam"><img class="calm" src="assets/office-calm.png" alt="Office cam, calm"><img class="panic" src="assets/office-panic.png" alt="Office cam, incident"><span class="camtag" id="tag3">letters-api 200</span></div>
@@ -157,14 +194,28 @@ input{height:32px;margin-bottom:12px}
     <section class="ops">
       <div class="feed-col">
         <div class="kpis">
-          <div class="kpi"><label>Gifts per hour</label><output id="kGifts">1,240</output></div>
-          <div class="kpi"><label>Open incidents</label><output id="kInc">0</output></div>
-          <div class="kpi"><label>Alerts, last 5 min</label><output id="kAlerts">0</output></div>
+          <div class="kpi">
+            <div class="kpi-head"><label>Gifts per hour</label><span class="delta" id="dGifts">+0.4% vs 1h</span></div>
+            <div class="kpi-body"><output id="kGifts">1,240</output><svg class="spark" id="sGifts" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="line"/></svg></div>
+          </div>
+          <div class="kpi alerts">
+            <div class="kpi-head"><label>Alerts per min</label><span class="delta" id="dAlerts">steady</span></div>
+            <div class="kpi-body"><output id="kAlerts">0</output><svg class="spark" id="sAlerts" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="line"/></svg></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-head"><label>Open incidents</label><span class="delta" id="dInc">none open</span></div>
+            <div class="kpi-body"><output id="kInc">0</output><svg class="spark" id="sInc" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="line"/></svg></div>
+          </div>
         </div>
-        <div class="panel">
+        <section class="panel chart">
+          <div class="chart-body"><svg id="chart" role="img" aria-label="Gifts per minute and alerts per 10 seconds, last 10 minutes"></svg></div>
+        </section>
+        <div class="panel feed">
           <div class="panel-head"><span id="panelTitle">Event log</span><span id="panelMeta">streaming</span></div>
-          <div class="log" id="log"></div>
-          <div class="card" id="card"></div>
+          <div class="feed-body">
+            <div class="log" id="log"></div>
+            <div class="card" id="card"></div>
+          </div>
         </div>
       </div>
       <aside class="panel services">
@@ -195,7 +246,7 @@ input{height:32px;margin-bottom:12px}
 <script>
 const $ = id => document.getElementById(id);
 const app = $('app'), log = $('log'), card = $('card');
-let state = 'calm', incidentStart = 0, alerts = [], alertCount = 0, timers = [];
+let state = 'calm', incidentStart = 0, alerts = [], timers = [];
 
 const fmtTime = d => d.toTimeString().slice(0, 8);
 setInterval(() => $('clock').textContent = fmtTime(new Date()) + ' CET', 1000);
@@ -228,15 +279,104 @@ setInterval(() => {
   addRow({ time: fmtTime(new Date()), svc, sev: 'info', msg });
 }, 1500);
 
-function countTo(el, to, ms = 600) {
-  const from = parseInt(el.textContent.replace(/,/g, '')) || 0, t0 = performance.now();
-  const step = now => {
-    const p = Math.min(1, (now - t0) / ms), v = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
-    el.textContent = v.toLocaleString('en-US');
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
+// ---- live telemetry: one sample per second, 10 minutes kept ----
+const N = 600, GIFTS_CALM = 1240, NS = 'http://www.w3.org/2000/svg';
+let gCur = GIFTS_CALM, tick = 0, pend = 0, incTick = null, resTick = null, resetTick = 0;
+const hist = [];              // {t: tick, g: gifts/h, a: alerts this second, o: incident open 0/1}
+const svcHist = new Map();    // service row -> last 30 statuses
+for (let i = 0; i < N; i++) hist.push({ t: ++tick, g: GIFTS_CALM + (Math.random() - 0.5) * 10, a: 0, o: 0 });
+
+function spark(id, vals, max) {
+  const n = vals.length, w = 120, h = 36;
+  const d = vals.map((v, i) => `${i ? 'L' : 'M'}${(i / (n - 1) * w).toFixed(1)} ${(h - 2 - Math.min(v / max, 1) * (h - 4)).toFixed(1)}`).join('');
+  const el = $(id);
+  el.querySelector('.line').setAttribute('d', d);
+  el.querySelector('.area').setAttribute('d', d + `L${w} ${h}L0 ${h}Z`);
 }
+
+function draw() {
+  const svg = $('chart'), box = svg.parentNode.getBoundingClientRect();
+  const W = Math.round(box.width), H = Math.round(box.height);
+  if (!W || !H) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const big = H >= 100;                       // short screens: plot only, labels dropped
+  const L = 6, R = 6, T = big ? 24 : 6, B = 16;
+  const x0 = L, x1 = W - R, yb = H - B, barH = (yb - T) * 0.3;
+  const lineTop = T + 2, lineBot = yb - barH - 6;
+  const X = k => x0 + k / (N - 1) * (x1 - x0);
+  const Y = g => lineBot - Math.min(g / 60 / 24, 1) * (lineBot - lineTop);   // gifts per min, 0 to 24
+  const off = N - hist.length;
+  const pts = hist.map((e, i) => [X(off + i), Y(e.g)]);
+  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('');
+  const area = `${line}L${x1} ${lineBot}L${x0} ${lineBot}Z`;
+  const bw = (x1 - x0) / 60, buckets = new Array(60).fill(0);
+  hist.forEach((e, i) => buckets[Math.floor((off + i) / 10)] += e.a);
+  let bars = '';
+  buckets.forEach((a, b) => {
+    if (!a) return;
+    const h = Math.min(a / 50, 1) * barH;   // alerts per 10 s, 0 to 50
+    bars += `<rect class="c-bar" x="${(x0 + b * bw + bw * 0.2).toFixed(1)}" y="${(yb - h).toFixed(1)}" width="${(bw * 0.6).toFixed(1)}" height="${h.toFixed(1)}"/>`;
+  });
+  let marks = '';
+  [[incTick, 'open', 'opened ' + fmtTime(new Date(incidentStart))], [resTick, 'fixed', 'resolved']].forEach(([t, cls, label]) => {
+    if (t == null) return;
+    const k = N - 1 - (tick - t);
+    if (k < 0) return;
+    const x = X(k), flip = k > N * 0.8;
+    marks += `<line class="c-mark ${cls}" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${T}" y2="${yb}"/>`;
+    if (big) marks += `<text class="c-txt ${cls}" x="${(flip ? x - 4 : x + 4).toFixed(1)}" y="${T - 8}" text-anchor="${flip ? 'end' : 'start'}">${label}</text>`;
+  });
+  const head = big ? `<text class="c-title" x="${x0}" y="14">Throughput, last 10 min</text>`
+    + `<rect class="c-sw-line" x="${W - 178}" y="8" width="12" height="2"/><text class="c-txt" x="${W - 161}" y="13">gifts/min</text>`
+    + `<rect class="c-sw-bar" x="${W - 84}" y="6" width="8" height="8"/><text class="c-txt" x="${W - 71}" y="13">alerts/10 s</text>` : '';
+  const time = `<text class="c-txt" x="${x0}" y="${H - 3}">-10:00</text>`
+    + `<text class="c-txt" x="${(x0 + x1) / 2}" y="${H - 3}" text-anchor="middle">-5:00</text>`
+    + `<text class="c-txt" x="${x1}" y="${H - 3}" text-anchor="end">now</text>`;
+  svg.innerHTML = head + marks
+    + `<path class="c-area" d="${area}"/><path class="c-line" d="${line}"/>`
+    + bars + `<line class="c-axis" x1="${x0}" x2="${x1}" y1="${yb}" y2="${yb}"/>` + time;
+}
+
+function sample() {
+  tick++;
+  const inc = state !== 'calm';
+  gCur += ((inc ? 0 : GIFTS_CALM + (Math.random() - 0.5) * 10) - gCur) * (inc ? 0.6 : 0.25);
+  hist.push({ t: tick, g: Math.max(0, gCur), a: pend, o: inc ? 1 : 0 });
+  pend = 0;
+  if (hist.length > N) hist.shift();
+  // keep only whole log rows (18px each) so no half-cut line sits at the bottom edge
+  const fit = Math.floor((log.clientHeight - 16) / 18);
+  if (fit > 0) while (log.children.length > fit) log.lastChild.remove();
+  // last 60 s for the sparklines; alerts per min is a rolling 60 s sum that restarts at resolve
+  const i0 = hist.length - 60, gv = [], av = [], ov = [];
+  for (let i = i0; i < hist.length; i++) {
+    let s = 0;
+    for (let j = Math.max(0, i - 59); j <= i; j++) if (hist[j].t > resetTick) s += hist[j].a;
+    gv.push(hist[i].g); av.push(s); ov.push(hist[i].o);
+  }
+  spark('sGifts', gv, 1300); spark('sAlerts', av, 50); spark('sInc', ov, 1);
+  const cur = hist[hist.length - 1];
+  $('kGifts').textContent = Math.round(cur.g).toLocaleString('en-US');
+  $('kAlerts').textContent = av[av.length - 1];
+  $('kInc').textContent = inc ? 1 : 0;
+  $('dGifts').textContent = inc ? '-100% vs 1h' : '+0.4% vs 1h';
+  const d = av[av.length - 1] - (av[av.length - 11] || 0);
+  $('dAlerts').textContent = av[av.length - 1] === 0 && d === 0 ? 'steady' : `${d >= 0 ? '+' : '-'}${Math.abs(d)} vs 10 s ago`;
+  $('dInc').textContent = inc ? 'since ' + fmtTime(new Date(incidentStart)) : 'none open';
+  document.querySelectorAll('.svc').forEach(row => {
+    const h = svcHist.get(row);
+    h.push(row.classList.contains('hit') ? (row.dataset.s || 'warn') : 'ok');
+    if (h.length > 30) h.shift();
+    row.querySelector('.hist').innerHTML = h.map(s => `<i class="s-${s}"></i>`).join('');
+  });
+  draw();
+}
+document.querySelectorAll('.svc').forEach(row => {
+  row.insertAdjacentHTML('beforeend', '<div class="hist"></div>');
+  svcHist.set(row, Array(30).fill('ok'));
+});
+sample();
+setInterval(sample, 1000);
 
 // fake storm: one root cause (belt motor) cascading into duplicates downstream
 const stormTemplates = [
@@ -261,7 +401,7 @@ function chaos() {
     const at = 3000 * Math.sqrt(i / n); // fast first, then slowing
     timers.push(setTimeout(() => {
       const a = { time: fmtTime(new Date()), svc: tpl[0], sev: tpl[1], msg: tpl[2]() };
-      alerts.push(a); addRow(a); markSvc(a); countTo($('kAlerts'), ++alertCount, 120);
+      alerts.push(a); addRow(a); markSvc(a); pend++;
     }, at));
   }
   timers.push(setTimeout(() => triage(alerts, true), 3300));
@@ -279,19 +419,20 @@ function markSvc(a) {
 function resetSvc() { document.querySelectorAll('.svc').forEach(r => { r.classList.remove('hit'); delete r.dataset.s; }); }
 
 function startIncident() {
-  state = 'storm'; incidentStart = Date.now(); alertCount = 0;
+  state = 'storm'; incidentStart = Date.now(); incTick = tick; resTick = null;
   resetSvc();
   app.classList.add('incident-on');
-  const vp = $('vPanic'); vp.loop = false; vp.src = 'assets/belt-panic.mp4'; vp.play().catch(() => {});
+  const vp = $('vPanic'); vp.loop = false; vp.src = 'assets/belt-panic.mp4?v=7'; vp.play().catch(() => {});
   // After the jam plays once, keep looping the panic while the incident is open.
-  vp.onended = () => { if (!app.classList.contains('incident-on')) return; vp.src = 'assets/belt-panic-loop.mp4'; vp.loop = true; vp.play().catch(() => {}); };
+  vp.onended = () => { if (!app.classList.contains('incident-on')) return; vp.src = 'assets/belt-panic-loop.mp4?v=7'; vp.loop = true; vp.play().catch(() => {}); };
   $('statusText').textContent = 'Incident in progress';
   $('chaosBtn').classList.add('hidden'); $('fixBtn').classList.remove('hidden');
-  $('kGifts').classList.add('bad'); countTo($('kGifts'), 0, 1200);
+  $('kGifts').classList.add('bad');
   $('kInc').classList.add('bad'); $('kInc').textContent = '1';
   ['belt-motor stalled', 'pressure 9.1 bar', 'furnace 912C', 'letters-api 503'].forEach((t, i) => $('tag' + i).textContent = t);
   $('panelTitle').textContent = 'Alert storm'; $('panelMeta').textContent = 'receiving';
   card.classList.remove('show', 'resolved');
+  draw();
 }
 
 // ---- triage ----
@@ -405,7 +546,7 @@ function renderCard(r, total) {
 function groupsEl(list) {
   const counts = {}, sev = {};
   list.forEach(a => { counts[a.svc] = (counts[a.svc] || 0) + 1; if (a.sev === 'crit') sev[a.svc] = 'crit'; });
-  const rows = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const rows = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 4);
   const max = rows.length ? rows[0][1] : 1, root = list[0]?.svc;
   const wrap = document.createElement('div'); wrap.className = 'groups';
   const t = document.createElement('b'); t.textContent = `Where the ${list.length} alerts came from`; wrap.append(t);
@@ -424,13 +565,14 @@ function resolve() {
   timers.forEach(clearTimeout); timers = [];
   if (state === 'triage' || state === 'storm') { state = 'incident'; renderCard(localTriage(alerts, true), Math.max(alerts.length, 1)); card.classList.add('show'); }
   state = 'calm';
+  resTick = tick; resetTick = tick;
   const secs = Math.round((Date.now() - incidentStart) / 1000);
   app.classList.remove('incident-on');
   resetSvc();
   $('vCalm').play().catch(() => {});
   $('statusText').textContent = 'All systems normal';
   $('fixBtn').classList.add('hidden'); $('chaosBtn').classList.remove('hidden');
-  $('kGifts').classList.remove('bad'); countTo($('kGifts'), 1240, 1200);
+  $('kGifts').classList.remove('bad');
   $('kInc').classList.remove('bad'); $('kInc').textContent = '0';
   ['belt-motor ok', 'pressure 3.2 bar', 'furnace 640C', 'letters-api 200'].forEach((t, i) => $('tag' + i).textContent = t);
   card.classList.add('resolved');
@@ -439,7 +581,8 @@ function resolve() {
   $('panelTitle').textContent = 'Incident resolved'; $('panelMeta').textContent = 'streaming';
   log.innerHTML = '';
   addRow({ time: fmtTime(new Date()), svc: 'control-room', sev: 'ok', msg: `incident resolved in ${secs}s` });
-  setTimeout(() => { if (state === 'calm') card.classList.remove('show'); countTo($('kAlerts'), 0, 600); alertCount = 0; }, 6000);
+  draw();
+  setTimeout(() => { if (state === 'calm') card.classList.remove('show'); }, 6000);
 }
 
 function runPasted() {
@@ -451,7 +594,7 @@ function runPasted() {
   alerts = list; log.innerHTML = '';
   list.slice(-60).forEach(a => addRow(a));
   list.forEach(markSvc);
-  alertCount = list.length; countTo($('kAlerts'), alertCount);
+  pend += list.length;
   timers.push(setTimeout(() => triage(list, false), 400));
 }
 
