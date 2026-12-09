@@ -99,8 +99,8 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;padding:24px;mi
 .card>.meta{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;line-height:16px}
 .badge{font:600 12px/16px Inter;padding:2px 10px;border-radius:999px;border:0;background:rgba(239,68,68,.15);color:var(--crit)}
 .card.resolved .badge{background:rgba(34,197,94,.15);color:var(--ok)}
-.card>h2{grid-column:1/-1;grid-row:2;font:600 18px/28px Inter;margin:8px 0 6px;letter-spacing:-.01em}
-.card .secs{grid-column:1;grid-row:3;min-width:0}
+.card>h2{grid-column:1/-1;grid-row:3;font:600 18px/28px Inter;margin:8px 0 6px;letter-spacing:-.01em}
+.card .secs{grid-column:1;grid-row:4;min-width:0}
 .card .sec{padding:8px 0;border-top:1px solid rgb(255 255 255/.08)}
 .card .sec b{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:16px;margin-bottom:2px}
 .card .sec p{line-height:20px}
@@ -135,8 +135,8 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;padding:24px;mi
   .spark{height:30px}
   .incident-on .feed-col,.feed-col:has(.card.show){grid-template-rows:auto 56px minmax(0,1fr)}
   .feed-col .panel-head{padding:12px 20px}
-  .card{padding:12px 20px}
-  .card>h2{font:600 16px/24px Inter;margin:2px 0 0}
+  .card{padding:12px 20px 8px}
+  .card>h2{font:600 16px/22px Inter;margin:0}
   .card .sec{padding:3px 0}
   .card .sec b{margin-bottom:0}
   .card .sec p{line-height:18px}
@@ -145,6 +145,8 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:24px;padding:24px;mi
   .card .groups{padding-top:8px}
   .groups>b{margin-bottom:6px}
   .g{line-height:16px}
+  .needs{padding:4px 10px;margin-bottom:4px}.needs small{display:none}.needs button{height:28px}
+  .groups .g:nth-child(5){display:none}
 }
 .svc{display:grid;grid-template-columns:8px 112px minmax(0,1fr) 104px;align-items:center;gap:6px 12px;padding:8px 20px;border-top:1px solid rgb(255 255 255/.06);font:400 12px/16px "JetBrains Mono",monospace;color:var(--muted)}
 .svc:first-child{border-top:0}
@@ -190,7 +192,38 @@ button::before{height:4px;border-radius:8px 8px 0 0}
 .svc-list .svc{grid-template-columns:104px minmax(0,1fr);padding:7px 16px}
 .svc-list .svc .owner{display:none}
 .card{grid-template-columns:minmax(0,1fr)}
-.card .side{grid-column:1;grid-row:4;margin-top:12px}
+.card .side{grid-column:1;grid-row:5;margin-top:12px}
+/* X refs: progress line, hero KPI, highlighted incident, status pills */
+.steps{display:flex;align-items:center;gap:6px;margin-left:16px;font:500 12px/16px Inter;color:var(--muted);list-style:none;padding:0;opacity:0;transition:opacity .3s var(--ease)}
+.steps.on{opacity:1}
+.steps li{display:flex;align-items:center;gap:6px}
+.steps li+li::before{content:"";width:18px;height:1px;background:rgb(255 255 255/.18)}
+.steps i{width:8px;height:8px;border-radius:50%;border:1px solid rgb(255 255 255/.3)}
+.steps li.done{color:var(--text)}.steps li.done i{background:var(--ok);border-color:var(--ok)}
+.steps li.now{color:var(--text)}.steps li.now i{background:var(--crit);border-color:var(--crit);box-shadow:0 0 0 0 rgb(239 68 68/.6);animation:here 1.4s var(--ease) infinite}
+@keyframes here{70%{box-shadow:0 0 0 6px rgb(239 68 68/0)}}
+.stuck{font:600 11px/16px Inter;padding:2px 8px;border-radius:999px;background:rgb(239 68 68/.15);color:var(--crit)}
+.kpis{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}
+.kpi.hero{background:linear-gradient(135deg,rgb(var(--accent-rgb)/.16),rgb(255 255 255/.03) 70%);border-color:rgb(var(--accent-rgb)/.3);transition:background .4s var(--ease),border-color .4s var(--ease)}
+.incident-on .kpi.hero{background:linear-gradient(135deg,rgb(239 68 68/.2),rgb(255 255 255/.03) 70%);border-color:rgb(239 68 68/.4)}
+.delta.up,.delta.down{padding:0 6px;border-radius:999px;color:var(--ok);background:rgb(34 197 94/.12)}
+.delta.down{color:var(--crit);background:rgb(239 68 68/.12)}
+.c-live{font:600 10px Inter,sans-serif;fill:var(--crit)}
+.c-live.calm{fill:var(--ok)}
+.c-band{fill:var(--crit);fill-opacity:.07}
+.incident-on .c-line{stroke:var(--muted);stroke-opacity:.6}
+.incident-on .c-area{fill:var(--muted)}
+.row{grid-template-columns:64px 104px 52px minmax(0,1fr)}
+.row .sev{justify-self:start;font:600 10px/16px Inter;padding:0 7px;border-radius:999px;background:rgb(255 255 255/.06)}
+.row.crit .sev{background:rgb(239 68 68/.15)}.row.warn .sev{background:rgb(234 179 8/.14)}.row.ok .sev{background:rgb(34 197 94/.14)}
+.needs{grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgb(239 68 68/.08);border:1px solid rgb(239 68 68/.3)}
+.needs span{flex:1;min-width:0;font-weight:500}
+.needs small{display:block;color:var(--muted);font-size:12px;line-height:16px;font-weight:400}
+.needs button{height:32px;background:rgb(239 68 68/.25);border-color:rgb(239 68 68/.55)}
+.card.resolved .needs{background:rgb(34 197 94/.08);border-color:rgb(34 197 94/.3)}
+.card.resolved .needs button{display:none}
+.g.root{background:repeating-linear-gradient(135deg,rgb(239 68 68/.12) 0 6px,transparent 6px 12px);border-radius:6px;padding:0 6px;margin:0 -6px}
+.resolved .g.root{background:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -199,6 +232,8 @@ button::before{height:4px;border-radius:8px 8px 0 0}
   <header>
     <h1>Santa's Control Room</h1>
     <div class="status"><span class="dot"></span><span id="statusText">All systems normal</span></div>
+    <ol class="steps" id="steps" aria-label="Incident progress"><li data-k="detect"><i></i>Detected</li><li data-k="group"><i></i>Grouped</li><li data-k="root"><i></i>Root cause</li><li data-k="fix"><i></i>Fixed</li></ol>
+    <span class="stuck hidden" id="stuck">1 stuck</span>
     <span class="clock" id="clock"></span>
     <button id="pasteBtn">Paste alerts <kbd>P</kbd></button>
     <button class="primary" id="chaosBtn">Chaos monkey <kbd>C</kbd></button>
@@ -214,16 +249,16 @@ button::before{height:4px;border-radius:8px 8px 0 0}
     <section class="ops">
       <div class="feed-col">
         <div class="kpis">
-          <div class="kpi">
+          <div class="kpi hero">
             <div class="kpi-head"><label>Gifts per hour</label><span class="delta" id="dGifts">+0.4% vs 1h</span></div>
             <div class="kpi-body"><output id="kGifts">1,240</output><svg class="spark" id="sGifts" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="line"/></svg></div>
           </div>
           <div class="kpi alerts">
-            <div class="kpi-head"><label>Alerts per min</label><span class="delta" id="dAlerts">steady</span></div>
+            <div class="kpi-head"><label>Alerts/min</label><span class="delta" id="dAlerts">steady</span></div>
             <div class="kpi-body"><output id="kAlerts">0</output><svg class="spark" id="sAlerts" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="line"/></svg></div>
           </div>
           <div class="kpi">
-            <div class="kpi-head"><label>Open incidents</label><span class="delta" id="dInc">none open</span></div>
+            <div class="kpi-head"><label>Incidents</label><span class="delta" id="dInc">none open</span></div>
             <div class="kpi-body"><output id="kInc">0</output><svg class="spark" id="sInc" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="line"/></svg></div>
           </div>
         </div>
@@ -268,13 +303,20 @@ const $ = id => document.getElementById(id);
 const app = $('app'), log = $('log'), card = $('card');
 let state = 'calm', incidentStart = 0, alerts = [], timers = [];
 
+// header progress line: Detected, Grouped, Root cause, Fixed. The current step pulses.
+function setStep(k) {
+  const order = ['detect', 'group', 'root', 'fix'], at = order.indexOf(k);
+  $('steps').classList.toggle('on', at >= 0);
+  [...$('steps').children].forEach((li, i) => { li.className = i < at || k === 'fix' ? 'done' : i === at ? 'now' : ''; });
+  $('stuck').classList.toggle('hidden', at < 0 || k === 'fix');
+}
 const fmtTime = d => d.toTimeString().slice(0, 8);
 setInterval(() => $('clock').textContent = fmtTime(new Date()) + ' CET', 1000);
 
 function addRow(a, cls = '') {
   const r = document.createElement('div');
   r.className = `row ${a.sev} new ${cls}`;
-  [a.time, a.svc, a.sev === 'crit' ? 'CRIT' : a.sev === 'warn' ? 'WARN' : a.sev === 'ok' ? 'OK' : 'INFO', a.msg]
+  [a.time, a.svc, a.sev === 'crit' ? 'Firing' : a.sev === 'warn' ? 'Warn' : a.sev === 'ok' ? 'Fixed' : 'Info', a.msg]
     .forEach((t, i) => { const s = document.createElement('span'); s.textContent = t; if (i === 2) s.className = 'sev'; r.append(s); });
   log.prepend(r);
   while (log.children.length > 60) log.lastChild.remove();
@@ -355,6 +397,10 @@ function draw() {
     bars += `<rect class="c-bar" x="${(x0 + b * bw + bw * 0.2).toFixed(1)}" y="${(yb - h).toFixed(1)}" width="${(bw * 0.6).toFixed(1)}" height="${h.toFixed(1)}"/>`;
   });
   let marks = '', prevX = null;
+  if (incTick != null) {           // the incident window, shaded so the eye lands on it
+    const ka = Math.max(0, N - 1 - (tick - incTick)), kb = resTick != null ? N - 1 - (tick - resTick) : N - 1;
+    if (kb > 0) marks += `<rect class="c-band" x="${X(ka).toFixed(1)}" y="${T}" width="${Math.max(2, X(kb) - X(ka)).toFixed(1)}" height="${(yb - T).toFixed(1)}"/>`;
+  }
   // labels sit inside the plot (not in the legend row); a second label close to the first drops one line
   [[incTick, 'open', 'opened ' + fmtTime(new Date(incidentStart))], [resTick, 'fixed', 'resolved']].forEach(([t, cls, label]) => {
     if (t == null) return;
@@ -366,7 +412,7 @@ function draw() {
     marks += `<line class="c-mark ${cls}" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${T}" y2="${yb}"/>`;
     if (big) marks += `<text class="c-txt ${cls}" x="${(flip ? x - 5 : x + 5).toFixed(1)}" y="${y}" text-anchor="${flip ? 'end' : 'start'}">${label}</text>`;
   });
-  const head = big ? `<text class="c-title" x="${x0}" y="14">Throughput, last 10 min</text>`
+  const head = big ? `<text class="c-title" x="${x0}" y="14">Throughput, last 10 min</text><text class="c-live${state === 'calm' ? ' calm' : ''}" x="${x0 + 168}" y="14">● LIVE</text>`
     + `<rect class="c-sw-line" x="${W - 178}" y="8" width="12" height="2"/><text class="c-txt" x="${W - 161}" y="13">gifts/min</text>`
     + `<rect class="c-sw-bar" x="${W - 84}" y="6" width="8" height="8"/><text class="c-txt" x="${W - 71}" y="13">alerts/10 s</text>` : '';
   const time = `<text class="c-txt" x="${x0}" y="${H - 3}">-10:00</text>`
@@ -401,7 +447,8 @@ function sample() {
   $('kInc').textContent = inc ? 1 : 0;
   const prev = hist[hist.length - 61] ? hist[hist.length - 61].g : cur.g;
   const pct = prev ? (cur.g - prev) / prev * 100 : 0;
-  $('dGifts').textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}% vs 1 min`;
+  $('dGifts').textContent = `${pct >= 0 ? '▲' : '▼'} ${Math.abs(pct).toFixed(1)}% vs 1 min`;
+  $('dGifts').className = 'delta ' + (pct >= 0 ? 'up' : 'down');
   const d = av[av.length - 1] - (av[av.length - 11] || 0);
   $('dAlerts').textContent = av[av.length - 1] === 0 && d === 0 ? 'steady' : `${d >= 0 ? '+' : '-'}${Math.abs(d)} vs 10 s ago`;
   $('dInc').textContent = inc ? 'since ' + fmtTime(new Date(incidentStart)) : 'none open';
@@ -475,6 +522,7 @@ function startIncident() {
   // After the jam plays once, keep looping the panic while the incident is open.
   vp.onended = () => { if (!app.classList.contains('incident-on')) return; vp.src = 'assets/belt-panic-loop.mp4?v=8'; vp.loop = true; vp.play().catch(() => {}); };
   $('statusText').textContent = 'Incident in progress';
+  setStep('detect');
   $('chaosBtn').classList.add('hidden'); $('fixBtn').classList.remove('hidden');
   $('kGifts').classList.add('bad');
   $('kInc').classList.add('bad'); $('kInc').textContent = '1';
@@ -550,6 +598,7 @@ function localTriage(list, fake) {
 async function triage(list, fake) {
   state = 'triage';
   $('panelTitle').textContent = `Grouping ${list.length} alerts`;
+  setStep('group');
   $('panelMeta').textContent = 'grouping';
   card.innerHTML = '<div class="skeleton" style="width:30%"></div><div class="skeleton" style="width:70%"></div><div class="skeleton"></div><div class="skeleton" style="width:85%"></div>';
   card.classList.add('show');
@@ -558,6 +607,7 @@ async function triage(list, fake) {
   if (state !== 'triage') return;
   state = 'incident';
   renderCard(r, list.length);
+  setStep('root');
   $('panelTitle').textContent = '1 incident'; $('panelMeta').textContent = `from ${list.length} alerts`;
 }
 
@@ -577,7 +627,7 @@ function renderCard(r, total) {
   meta.lastChild.textContent = `Opened ${fmtTime(new Date(incidentStart))}, ${r.source}`;
   const h = document.createElement('h2'); h.textContent = r.title;
   const secs = document.createElement('div'); secs.className = 'secs';
-  [['Root cause', r.root_cause], ['Impact', r.impact], ['Fix', r.fix]].forEach(([k, v]) => {
+  [['Root cause', r.root_cause], ['Impact', r.impact]].forEach(([k, v]) => {
     const s = document.createElement('div'); s.className = 'sec';
     const b = document.createElement('b'); b.textContent = k;
     const p = document.createElement('p'); p.textContent = v;
@@ -588,7 +638,11 @@ function renderCard(r, total) {
   foot.innerHTML = `<div class="stat"><b>${total}</b><span>alerts</span></div><div class="stat"><b>${dup}</b><span>suppressed as duplicates</span></div><div class="stat" id="ttc"></div>`;
   const side = document.createElement('div'); side.className = 'side';
   side.append(groupsEl(alerts), foot);
-  card.append(meta, h, secs, side);
+  const needs = document.createElement('div'); needs.className = 'needs';
+  needs.innerHTML = '<span>Needs you: approve the fix<small></small></span><button type="button">Resolve <kbd>F</kbd></button>';
+  needs.querySelector('small').textContent = r.fix;
+  needs.querySelector('button').onclick = resolve;
+  card.append(meta, needs, h, secs, side);
 }
 
 // where the alerts came from: one bar per service, first-failing service marked as root
@@ -620,12 +674,14 @@ function resolve() {
   resetSvc();
   $('vCalm').play().catch(() => {});
   $('statusText').textContent = 'All systems normal';
+  setStep('fix'); setTimeout(() => { if (state === 'calm') setStep(null); }, 6000);
   $('fixBtn').classList.add('hidden'); $('chaosBtn').classList.remove('hidden');
   $('kGifts').classList.remove('bad');
   $('kInc').classList.remove('bad'); $('kInc').textContent = '0';
   ['belt-motor ok', 'pressure 3.2 bar', 'furnace 640C', 'letters-api 200'].forEach((t, i) => $('tag' + i).textContent = t);
   card.classList.add('resolved');
   card.querySelector('.badge').textContent = 'RESOLVED';
+  const nd = card.querySelector('.needs span'); if (nd) { nd.firstChild.textContent = 'Fixed, nothing needs you'; nd.querySelector('small').textContent = `Back to normal in ${secs} s`; }
   $('ttc').innerHTML = `<b>${secs} s</b><span>time to calm</span>`;
   $('panelTitle').textContent = 'Incident resolved'; $('panelMeta').textContent = 'streaming';
   log.innerHTML = '';
