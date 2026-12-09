@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Silkscreen:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Silkscreen:wght@400&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#09090B;--panel:#0C0C0E;--line:#27272A;--text:#FAFAFA;--muted:#A1A1AA;--ok:#22C55E;--warn:#EAB308;--crit:#EF4444;--accent:#10B981;--accent-rgb:16 185 129;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0}
@@ -262,6 +262,24 @@ header h1{display:none}
 .card>h2{font-size:2.2vh;line-height:2.8vh;color:#dcfce7}
 .card .sec b,.groups>b,.card .stat span{color:rgb(187 247 208/.7)}
 .card .sec p{line-height:2.1vh}
+/* CRT text: pixel terminal font, bigger, with phosphor bloom */
+.kpi,.kpi *,.svc,.svc *,.log,.row,.feed .panel-head,.camtag,.card,.card *,.chart text{font-family:VT323,"JetBrains Mono",monospace!important;font-weight:400!important;letter-spacing:.02em}
+.kpi label{font-size:1.6vh;line-height:1.6vh}
+.kpi output,.incident-on .kpi output{font-size:3.6vh;line-height:3.4vh}
+.svc{font-size:1.75vh;line-height:1.8vh;gap:.2vh}
+.svc-list .svc:nth-child(5),.svc-list .svc:nth-child(6){font-size:1.6vh;line-height:1.7vh}
+.log{font-size:1.6vh;line-height:1.85vh}
+.row{grid-template-columns:6.2vh minmax(0,1fr)}
+.feed .panel-head{font-size:1.8vh}
+.camtag{font-size:1.6vh;line-height:1.8vh}
+.chart text{font-size:14px}.chart .c-title{font-size:16px}
+.card{font-size:2.1vh;line-height:2.3vh}
+.card>h2{font-size:3vh;line-height:3.2vh}
+.card .sec p{line-height:2.3vh}
+.g{font-size:1.9vh;line-height:2.3vh}
+.card .stat b{font-size:2.8vh;line-height:2.8vh}
+.card .sec b,.groups>b,.card .stat span,.card>.meta,.badge{font-size:1.7vh!important;line-height:1.9vh!important}
+.kpi output,.svc,.row,.card{text-shadow:0 0 .5vh rgb(74 222 128/.55)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -288,15 +306,15 @@ header h1{display:none}
       <div class="feed-col">
         <div class="kpis">
           <div class="kpi">
-            <div class="kpi-head"><label>Gifts per hour</label><span class="delta" id="dGifts">+0.4% vs 1h</span></div>
+            <div class="kpi-head"><label>Gifts/h</label><span class="delta" id="dGifts">+0.4% vs 1h</span></div>
             <div class="kpi-body"><output id="kGifts">1,240</output><svg class="spark" id="sGifts" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="line"/></svg></div>
           </div>
           <div class="kpi alerts">
-            <div class="kpi-head"><label>Alerts per min</label><span class="delta" id="dAlerts">steady</span></div>
+            <div class="kpi-head"><label>Alerts/min</label><span class="delta" id="dAlerts">steady</span></div>
             <div class="kpi-body"><output id="kAlerts">0</output><svg class="spark" id="sAlerts" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="line"/></svg></div>
           </div>
           <div class="kpi">
-            <div class="kpi-head"><label>Open incidents</label><span class="delta" id="dInc">none open</span></div>
+            <div class="kpi-head"><label>Incidents</label><span class="delta" id="dInc">none open</span></div>
             <div class="kpi-body"><output id="kInc">0</output><svg class="spark" id="sInc" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="line"/></svg></div>
           </div>
         </div>
